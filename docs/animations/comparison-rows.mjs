@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const { original, simulated, models } = JSON.parse(readFileSync(new URL('../comparison.json', import.meta.url)));
+const { original, simulated, chords, models } = JSON.parse(readFileSync(new URL('../comparison.json', import.meta.url)));
 export const DETECTORS = Object.keys(models);
 
 const WORDS = {
@@ -8,11 +8,17 @@ const WORDS = {
     decimal: '.', live: 'Live', whole: 'Whole recording', score: 'F1 score', simulated: 'simulated rooms and mics', size: 'Weights', sizeNote: 'in MB, smallest is best', time: 'Computing time',
     timeNote: 'seconds, for 1 s of sound', browser: 'Runs in a browser', browserNote: 'as published', yes: 'yes', no: 'no', best: 'best of the row',
     title: 'The best of each row is marked.', and: 'and',
+    kinds: { 'note alone': ['Notes alone', ''], 'chord of 2': ['Chords of 2 notes', ''], 'chord of 3': ['Chords of 3 notes', ''], 'chord of 4 or more': ['Chords of 4 or more', ''], 'invented per minute': ['Invented notes', 'per minute, lowest is best'] },
+    sections: { original: 'As recorded', simulated: 'Through simulated rooms and mics' }, share: (value) => `${value}%`, close: 'too close to the best to call',
+    chordsTitle: 'Notes alone and whole chords found live, in % of those played. The best of each row is marked.',
   },
   fr: {
     decimal: ',', live: 'En direct', whole: 'Enregistrement entier', score: 'score F1', simulated: 'pièces et micros simulés', size: 'Poids', sizeNote: 'en Mo, le plus petit gagne', time: 'Temps de calcul',
     timeNote: 'secondes, pour 1 s de son', browser: 'Dans un navigateur', browserNote: 'tel que publié', yes: 'oui', no: 'non', best: 'meilleur de la ligne',
     title: 'Le meilleur de chaque ligne est signalé.', and: 'et',
+    kinds: { 'note alone': ['Notes seules', ''], 'chord of 2': ['Accords de 2 notes', ''], 'chord of 3': ['Accords de 3 notes', ''], 'chord of 4 or more': ['Accords de 4 et plus', ''], 'invented per minute': ['Notes inventées', 'par minute, à éviter'] },
+    sections: { original: "Son d'origine", simulated: 'Pièces et micros simulés' }, share: (value) => `${value} %`, close: 'trop proche du meilleur pour trancher',
+    chordsTitle: "Notes seules et accords entiers trouvés en direct, en % de ceux qui sont joués. Le meilleur de chaque ligne est signalé.",
   },
 };
 
@@ -37,6 +43,29 @@ export function rows(language) {
   ];
 }
 
+/**
+ * Notes alone and whole chords, live: two sections of rows. `best` marks the best of the row, and `close` those whose
+ * distance to it could be chance: the range of the gap, on the same recordings, contains 0.
+ */
+export function chordRows(language) {
+  const words = WORDS[language];
+  return Object.entries(words.sections).flatMap(([set, section]) => [{ section }, ...Object.entries(words.kinds).map(([kind, [label, note]]) => {
+    const row = chords[set][kind];
+    const cells = DETECTORS.map((name) => {
+      const { found, notes, perMinute, gapToBest } = row[name];
+      return { text: found === undefined ? String(Math.round(perMinute)) : words.share(Math.round(100 * found / row.played)), best: !gapToBest, close: Boolean(gapToBest) && gapToBest[1] <= 0 && gapToBest[2] >= 0, count: found ?? notes };
+    });
+    return { label, note, cells, played: row.played };
+  })]);
+}
+
+export function describeChords(language) {
+  const words = WORDS[language];
+  const [colon, then] = language === 'fr' ? [' : ', ' ; '] : [': ', '; '];
+  const lines = chordRows(language).map(({ section, label, note, cells }) => section ? `${section}.` : `${label}${note && ` (${note})`}${colon}${cells.map(({ text }, i) => `${DETECTORS[i]} ${text}`).join(', ')}${then}${words.best}${colon}${DETECTORS[cells.findIndex(({ best }) => best)]}.`);
+  return [words.chordsTitle, ...lines].join(' ');
+}
+
 /** The whole table in one text, for the title of the picture and its alternative text. */
 export function describe(language) {
   const words = WORDS[language];
@@ -49,3 +78,4 @@ export function describe(language) {
 }
 
 export const legend = (language) => WORDS[language].best;
+export const closeLegend = (language) => WORDS[language].close;

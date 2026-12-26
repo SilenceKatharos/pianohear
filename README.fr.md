@@ -44,13 +44,44 @@ Les deux sont dans ce dépôt et arrivent avec la bibliothèque. Le code est le 
 | À choisir pour | la meilleure précision | les appareils lents, ou pour ménager la batterie |
 | Poids | 1,1 Mo | 0,12 Mo |
 | Calcul comparé | 1 | environ 0,25 |
-| Notes seules trouvées | 99,5 % | 99,1 % |
-| Accords et deux mains, toutes les notes trouvées | 87,3 % | 79,8 % |
 | Score F1 en direct, [comparé aux autres](#comparé-à-dautres-détecteurs) | 89,5 | 86,6 |
 | En JavaScript | `createDetector()` | `createDetector('small')` |
 | En Python | `Detector()` | `Detector('small')` |
 
-Notes et accords : en écoute libre, `small` sur une scène sur trois ; détail dans la [fiche des modèles](MODEL_CARD.md#results) (en anglais). Sauf mention contraire, le reste de cette page parle de `standard`.
+Sauf mention contraire, le reste de cette page parle de `standard`.
+
+## Ce que chaque modèle réussit
+
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/kinds-fr-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/kinds-fr-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/kinds-fr-dark.svg">
+  <img src="docs/images/kinds-fr-light.svg" width="1000" alt="Ce que chaque modèle réussit, en % des fois où c'était joué. Un accord ne compte que si toutes ses notes sont trouvées. Une note : en écoute libre, standard 99,5 %, small 99,2 % ; partition connue, standard 99,8 %, small 99,8 %. Accord de 2 notes : en écoute libre, standard 99,4 %, small 99,5 % ; partition connue, standard 100 %, small 99,5 %. Accord de 3 notes : en écoute libre, standard 97,1 %, small 96,0 % ; partition connue, standard 98,8 %, small 98,4 %. Accord de 4 notes : en écoute libre, standard 64,1 %, small 38,1 % ; partition connue, standard 83,8 %, small 61,4 %. Deux mains : en écoute libre, standard 85,0 %, small 77,9 % ; partition connue, standard 90,5 %, small 86,7 %. Fausses notes (repérées) : en écoute libre, standard 98,3 %, small 96,1 % ; partition connue, standard 95,9 %, small 89,9 %. Fausses alertes (le plus bas gagne) : en écoute libre, standard 1,2 %, small 1,2 % ; partition connue, standard 0,2 %, small 0,2 %.">
+</picture></p>
+
+**Les notes seules et les accords de deux ou trois notes sont presque toujours trouvés. Les accords de quatre notes sont le point difficile**, surtout pour `small`.
+
+- *Partition connue* : l'application dit quelles notes doivent venir. Le modèle en trouve alors davantage.
+- *Deux mains* : une note ou un accord à la main gauche, une note à la main droite.
+- *Fausses notes repérées* : une autre touche a été jouée, et le modèle l'a entendue. *Fausses alertes* : les bonnes touches ont été jouées, et le modèle a annoncé en plus une note que personne n'a jouée.
+
+<details>
+<summary>Les mêmes chiffres en texte, avec le nombre de fois où chacun a été joué</summary>
+
+| | Écoute libre<br>`standard` | Écoute libre<br>`small` | Partition connue<br>`standard` | Partition connue<br>`small` |
+|---|--:|--:|--:|--:|
+| Une note | 99,5 %<br>5 743 sur 5 769 | 99,2 %<br>1 897 sur 1 913 | 99,8 %<br>5 760 sur 5 769 | 99,8 %<br>1 909 sur 1 913 |
+| Accord de 2 notes | 99,4 %<br>615 sur 619 | 99,5 %<br>212 sur 213 | 100 %<br>619 sur 619 | 99,5 %<br>212 sur 213 |
+| Accord de 3 notes | 97,1 %<br>949 sur 977 | 96,0 %<br>309 sur 322 | 98,8 %<br>965 sur 977 | 98,4 %<br>317 sur 322 |
+| Accord de 4 notes | 64,1 %<br>397 sur 619 | 38,1 %<br>80 sur 210 | 83,8 %<br>519 sur 619 | 61,4 %<br>129 sur 210 |
+| Deux mains | 85,0 %<br>1 010 sur 1 188 | 77,9 %<br>311 sur 399 | 90,5 %<br>1 075 sur 1 188 | 86,7 %<br>346 sur 399 |
+| Tous les accords et deux mains | 87,3 %<br>2 971 sur 3 403 | 79,7 %<br>912 sur 1 144 | 93,4 %<br>3 178 sur 3 403 | 87,8 %<br>1 004 sur 1 144 |
+| Fausses notes, repérées | 98,3 %<br>528 sur 537 | 96,1 %<br>172 sur 179 | 95,9 %<br>515 sur 537 | 89,9 %<br>161 sur 179 |
+| Fausses alertes, le plus bas gagne | 1,2 %<br>108 sur 9 172 | 1,2 %<br>36 sur 3 057 | 0,2 %<br>21 sur 9 172 | 0,2 %<br>6 sur 3 057 |
+
+</details>
+
+Mesuré sur deux pianos que les modèles n'ont jamais entendus à l'entraînement, à travers des pièces et des micros simulés. `small` a été mesuré sur une scène sur trois ; sur ces mêmes scènes, `standard` trouve 99,6 % des notes seules et 88,1 % des accords et deux mains.
 
 ## Ce qu'il entend
 
@@ -101,6 +132,46 @@ Le score F1 va de 0 à 100. Il baisse à chaque note manquée et à chaque note 
 - **Sur un enregistrement entier, Transkun est meilleur** : 93,7 contre 91,7 pour `standard` ; `small` (87,9) est à égalité avec ByteDance (88,0). Transkun se sert de ce qui suit chaque note, que pianohear n'attend jamais. Pour transcrire des enregistrements terminés, choisissez Transkun.
 - **Les trois autres ne sont pas faits pour le direct.** Toutes les 50 ms, nous leur avons donné seulement le son déjà passé. Leurs scores en direct sont donc un minimum, pas ce qu'ils atteindraient une fois adaptés.
 - **Des détecteurs pensés pour le direct existent, et nous ne les avons pas mesurés** : [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://doi.org/10.48550/arXiv.2303.04485), les [modèles autorégressifs de Kwon, Jeong et Nam](https://doi.org/10.48550/arXiv.2404.06818) et le [modèle à faible latence de Hu et ses collègues](https://doi.org/10.48550/arXiv.2509.07586).
+
+### Notes seules et accords, en direct
+
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/comparison-chords-fr-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/comparison-chords-fr-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparison-chords-fr-dark.svg">
+  <img src="docs/images/comparison-chords-fr-light.svg" width="1000" alt="Notes seules et accords entiers trouvés en direct, en % de ceux qui sont joués. Le meilleur de chaque ligne est signalé. Son d'origine. Notes seules : pianohear standard 75 %, pianohear small 70 %, ByteDance 77 %, Transkun 69 %, Basic Pitch 60 % ; meilleur de la ligne : ByteDance. Accords de 2 notes : pianohear standard 82 %, pianohear small 77 %, ByteDance 84 %, Transkun 64 %, Basic Pitch 56 % ; meilleur de la ligne : ByteDance. Accords de 3 notes : pianohear standard 79 %, pianohear small 70 %, ByteDance 75 %, Transkun 58 %, Basic Pitch 39 % ; meilleur de la ligne : pianohear standard. Accords de 4 et plus : pianohear standard 71 %, pianohear small 56 %, ByteDance 60 %, Transkun 49 %, Basic Pitch 23 % ; meilleur de la ligne : pianohear standard. Notes inventées (par minute, à éviter) : pianohear standard 36, pianohear small 43, ByteDance 69, Transkun 64, Basic Pitch 82 ; meilleur de la ligne : pianohear standard. Pièces et micros simulés. Notes seules : pianohear standard 71 %, pianohear small 65 %, ByteDance 63 %, Transkun 67 %, Basic Pitch 46 % ; meilleur de la ligne : pianohear standard. Accords de 2 notes : pianohear standard 78 %, pianohear small 68 %, ByteDance 67 %, Transkun 62 %, Basic Pitch 35 % ; meilleur de la ligne : pianohear standard. Accords de 3 notes : pianohear standard 73 %, pianohear small 56 %, ByteDance 50 %, Transkun 51 %, Basic Pitch 24 % ; meilleur de la ligne : pianohear standard. Accords de 4 et plus : pianohear standard 58 %, pianohear small 42 %, ByteDance 32 %, Transkun 44 %, Basic Pitch 11 % ; meilleur de la ligne : pianohear standard. Notes inventées (par minute, à éviter) : pianohear standard 38, pianohear small 48, ByteDance 89, Transkun 65, Basic Pitch 53 ; meilleur de la ligne : pianohear standard.">
+</picture></p>
+
+Le même essai en direct, avec les mêmes réglages. Des notes frappées à moins de 50 ms l'une de l'autre forment un accord, qui ne compte que si toutes ses notes sont trouvées.
+
+- **Avec le son d'origine, `standard` et ByteDance sont proches.** ByteDance trouve un peu plus de notes seules. `standard` trouve plus de grands accords, mais cela dépend des réglages : si on permet à ByteDance plus de fausses notes, il en trouve autant, ou plus. Avec les réglages de l'image, il invente déjà presque deux fois plus de notes que `standard`.
+- **À travers des pièces et des micros simulés, `standard` est premier sur toutes les lignes**, avec ces réglages.
+- **`small`** trouve moins de notes seules que ByteDance dans de bons enregistrements, et fait jeu égal avec lui à travers des micros simulés. Partout, il trouve plus que Basic Pitch.
+- **Pourquoi moins que les 99,5 % plus haut ?** Ce sont des morceaux de concert, jusqu'à 14 frappes par seconde, et une note ne compte qu'à 50 ms près de son étiquette. Une étude très rapide de Liszt contient 245 des 1 049 notes seules, et aucun détecteur n'en trouve plus de 53. Sans elle, `standard` en trouve 93 % et ByteDance 95 %.
+
+<details>
+<summary>Le même tableau en texte, avec le nombre de fois où chacun a été joué</summary>
+
+| | pianohear<br>`standard` | pianohear<br>`small` | ByteDance | Transkun | Basic Pitch |
+|---|--:|--:|--:|--:|--:|
+| **Son d'origine** | | | | | |
+| Notes seules (1 049) | 75 % | 70 % | **77 %** | 69 % | 60 % |
+| Accords de 2 notes (405) | 82 % ≈ | 77 % | **84 %** | 64 % | 56 % |
+| Accords de 3 notes (227) | **79 %** | 70 % ≈ | 75 % ≈ | 58 % | 39 % |
+| Accords de 4 et plus (300) | **71 %** | 56 % | 60 % | 49 % | 23 % |
+| Notes inventées, par minute, à éviter | **36** | 43 | 69 | 64 | 82 |
+| **Pièces et micros simulés** | | | | | |
+| Notes seules (1 049) | **71 %** | 65 % | 63 % | 67 % | 46 % |
+| Accords de 2 notes (405) | **78 %** | 68 % | 67 % | 62 % | 35 % |
+| Accords de 3 notes (227) | **73 %** | 56 % | 50 % | 51 % | 24 % |
+| Accords de 4 et plus (300) | **58 %** | 42 % | 32 % | 44 % | 11 % |
+| Notes inventées, par minute, à éviter | **38** | 48 ≈ | 89 | 65 | 53 ≈ |
+
+≈ trop proche du meilleur pour trancher. Intervalles et autres réglages : [How the comparison was made](docs/comparison.md#notes-alone-and-chords) (en anglais).
+
+</details>
+
+### Précision, taille et vitesse
 
 <p><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/comparison-table-fr-narrow-dark.svg">
@@ -248,13 +319,7 @@ Ouvrez <http://localhost:8000/examples/browser/>, appuyez sur Listen et jouez. L
 
 ## Ses résultats
 
-| | Écoute libre | Partition connue |
-|---|--:|--:|
-| Notes seules trouvées | 99,5 %<br>5 743 sur 5 769 | 99,8 %<br>5 760 sur 5 769 |
-| Accords et deux mains, toutes les notes trouvées | 87,3 %<br>2 971 sur 3 403 | 93,4 %<br>3 178 sur 3 403 |
-| Notes annoncées que personne n'a jouées | 2,0 %<br>environ 1 par minute | |
-
-Ces chiffres viennent de deux pianos que le modèle n'a jamais entendus à l'entraînement, joués à travers des pièces et des micros simulés, avec des voix, des bruits et des chocs. Sur l'ensemble des touches frappées, 96,8 % sont trouvées en écoute libre. Les morceaux de concert sont plus difficiles : 88 % des notes dans de bons enregistrements, 80 % à travers des micros simulés, avec 14 et 17 notes par minute que personne n'a jouées. L'examen final, sur des enregistrements mis de côté depuis le début, vient ensuite.
+[Ce que chaque modèle réussit](#ce-que-chaque-modèle-réussit) vient de deux pianos joués à travers des pièces et des micros simulés, avec des voix, des bruits et des chocs. En écoute libre, `standard` y trouve 96,8 % de toutes les touches frappées, et 2,0 % des notes qu'il annonce n'ont été jouées par personne, environ 1 par minute. Les morceaux de concert sont plus difficiles : 88 % des notes dans de bons enregistrements, 80 % à travers des micros simulés, avec 14 et 17 notes par minute que personne n'a jouées. L'examen final, sur des enregistrements mis de côté depuis le début, vient ensuite.
 
 <!-- exam:table-fr -->
 | | Examen final de `standard 2.0.0`, partition connue |
@@ -275,7 +340,7 @@ Ces chiffres viennent de deux pianos que le modèle n'a jamais entendus à l'ent
 `standard`, sur des enregistrements mis de côté depuis le début et jamais utilisés pour régler quoi que ce soit. Les chiffres passent par la logique de décision de l'application qui a d'abord employé le modèle. Elle calcule la même chose que cette bibliothèque et donne les mêmes comptes sur 424 autres scènes : seule la demi-seconde de silence que la bibliothèque ajoute avant chaque son déplace quelques notes de 0,02 s.
 <!-- /exam -->
 
-Les accords de quatre notes sont les plus difficiles : toutes leurs notes sont trouvées deux fois sur trois en écoute libre, cinq fois sur six avec la partition. Vient ensuite le piano désaccordé. Les résultats par piano et par micro sont dans la [fiche du modèle](MODEL_CARD.md).
+Après les accords de quatre notes, le plus difficile est le piano désaccordé. Les résultats par piano et par micro sont dans la [fiche du modèle](MODEL_CARD.md).
 
 ## Limites
 

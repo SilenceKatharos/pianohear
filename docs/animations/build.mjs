@@ -6,15 +6,20 @@ import { drawDemo } from './demo.mjs';
 import { drawExpect } from './expect.mjs';
 import { drawHero } from './hero.mjs';
 import { drawHighlights } from './highlights.mjs';
+import { drawKinds } from './kinds.mjs';
 import { THEMES } from './stage.mjs';
-import { drawTable } from './table.mjs';
+import { drawChords, drawTable } from './table.mjs';
 
 const PICTURES = { hero: drawHero, bach: (theme) => drawDemo('bach', theme), chopin: (theme) => drawDemo('chopin', theme), delay: drawDelay, expect: drawExpect,
   highlights: (theme) => drawHighlights(theme, 'en'), 'highlights-fr': (theme) => drawHighlights(theme, 'fr'),
   comparison: (theme) => drawComparison(theme, 'en'), 'comparison-fr': (theme) => drawComparison(theme, 'fr') };
 const STILL_PICTURES = { // nothing moves in them: one file each
   'comparison-table': (theme) => drawTable(theme, 'en'), 'comparison-table-narrow': (theme) => drawTable(theme, 'en', { narrow: true }),
-  'comparison-table-fr': (theme) => drawTable(theme, 'fr'), 'comparison-table-fr-narrow': (theme) => drawTable(theme, 'fr', { narrow: true }) };
+  'comparison-table-fr': (theme) => drawTable(theme, 'fr'), 'comparison-table-fr-narrow': (theme) => drawTable(theme, 'fr', { narrow: true }),
+  'comparison-chords': (theme) => drawChords(theme, 'en'), 'comparison-chords-narrow': (theme) => drawChords(theme, 'en', { narrow: true }),
+  'comparison-chords-fr': (theme) => drawChords(theme, 'fr'), 'comparison-chords-fr-narrow': (theme) => drawChords(theme, 'fr', { narrow: true }),
+  kinds: (theme) => drawKinds(theme, 'en'), 'kinds-narrow': (theme) => drawKinds(theme, 'en', { narrow: true }),
+  'kinds-fr': (theme) => drawKinds(theme, 'fr'), 'kinds-fr-narrow': (theme) => drawKinds(theme, 'fr', { narrow: true }) };
 const LIMIT = 300_000; // bytes
 
 const folder = new URL('../images/', import.meta.url);

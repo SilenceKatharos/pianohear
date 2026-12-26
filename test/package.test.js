@@ -78,6 +78,49 @@ test('the comparison says the same in every document, in its pictures and in its
   }
 });
 
+test('notes and chords: the same figures in every document, in the pictures and in the data files', async () => {
+  const { chordRows, describeChords } = await import('../docs/animations/comparison-rows.mjs');
+  const { describeKinds, kinds } = await import('../docs/animations/kinds.mjs');
+  const section = (file, title) => read(file).split(`\n${title}\n`)[1].split('\n## ')[0];
+  const own = section('README.md', '## What each model gets right');
+  assert.equal(section('MODEL_CARD.md', '## What each model gets right').trim(), own.trim());
+  const documents = {
+    en: [own, section('README.md', '## Compared with other detectors'), ''],
+    fr: [section('README.fr.md', '## Ce que chaque modèle réussit'), section('README.fr.md', "## Comparé à d'autres détecteurs"), '-fr'],
+  };
+  const thousands = { en: (count) => count.toLocaleString('en-US'), fr: (count) => String(count).replace(/\B(?=(\d{3})+$)/g, '\u00a0') };
+  for (const [language, [kindsText, chordsText, suffix]] of Object.entries(documents)) {
+    for (const { label, cells } of kinds(language)) {
+      const row = cells.map(({ text, times, of }) => `${text}<br>${thousands[language](times)} ${language === 'fr' ? 'sur' : 'of'} ${thousands[language](of)}`).join(' | ');
+      assert.ok(kindsText.includes(`| ${row} |`), `${label}: ${row}`);
+    }
+    const lines = chordRows(language).filter(({ cells }) => cells);
+    for (const { label, cells } of lines) {
+      assert.equal(cells.filter(({ best }) => best).length, 1, label);
+      const row = cells.map(({ text, best, close }) => (best ? `**${text}**` : close ? `${text} ≈` : text)).join(' | ');
+      assert.ok(chordsText.includes(`| ${row} |`), `${label}: ${row}`);
+    }
+    for (const [text, picture, title] of [[kindsText, `kinds${suffix}`, describeKinds(language)], [chordsText, `comparison-chords${suffix}`, describeChords(language)]]) {
+      assert.ok(text.includes(`alt="${title}"`), `${picture}: alternative text`);
+      for (const version of ['light', 'dark', 'narrow-light', 'narrow-dark']) {
+        const file = `docs/images/${picture}-${version}.svg`;
+        assert.ok(text.includes(file), file);
+        assert.ok(read(file).includes(`<title>${title}</title>`), `${file}: run docs/animations/build.mjs`);
+      }
+    }
+  }
+  // Every chord is in one row only, and the totals are those of the model card.
+  const { free, known } = JSON.parse(read('docs/results-by-kind.json'));
+  for (const counts of [free.standard, free.small, known.standard, known.small]) {
+    const sum = ['chord of 2', 'chord of 3', 'chord of 4', 'two hands'].reduce(([a, b], kind) => [a + counts[kind][0], b + counts[kind][1]], [0, 0]);
+    assert.deepEqual(sum, counts['chords and two hands']);
+    for (const kind of ['one note', 'chords and two hands', 'wrong note noticed', 'right step with a wrong note reported']) {
+      if (kind.startsWith('wrong') || kind.startsWith('right')) { if (!Object.values(known).includes(counts)) continue; }
+      assert.ok(section('MODEL_CARD.md', '## Results').includes(`(${counts[kind].map(thousands.en).join(' of ')})`), kind);
+    }
+  }
+});
+
 test('the four figures of the banner are those of the sections below it', () => {
   const banner = (name) => read(`docs/images/${name}-light.svg`).match(/<title>(.*?)<\/title>/)[1].match(/\d+[.,]\d+/g);
   assert.equal(banner('highlights').length, 4);

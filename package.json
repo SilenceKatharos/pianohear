@@ -14,7 +14,7 @@
     "./models/*": "./models/*",
     "./microphone-worklet.js": "./src/microphone-worklet.js"
   },
-  "files": ["src", "types", "models/*/model.json", "models/*/weights.bin", "docs/*.md", "docs/comparison.json", "docs/comparison-excerpts.txt", "docs/noise-credits.txt", "CREDITS.md", "MODEL_CARD.md", "CHANGELOG.md", "README.fr.md"],
+  "files": ["src", "types", "models/*/model.json", "models/*/weights.bin", "docs/*.md", "docs/comparison.json", "docs/results-by-kind.json", "docs/comparison-excerpts.txt", "docs/noise-credits.txt", "CREDITS.md", "MODEL_CARD.md", "CHANGELOG.md", "README.fr.md"],
   "engines": { "node": ">=18" },
   "scripts": {
     "test": "node --test",

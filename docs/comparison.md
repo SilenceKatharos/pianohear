@@ -64,6 +64,46 @@ Points of F1 between `small` and each of the others, on the same recordings. Whe
 
 - On these same 21 excerpts, given whole: Transkun 92.0, `standard` 89.5, ByteDance 86.9, `small` 86.6, Basic Pitch 76.6.
 
+## Notes alone and chords
+
+The live test again: same 21 excerpts, same answers after 0.25 s, same thresholds. Attacks that follow each other by less than 50 ms make one chord; half of the chords have all their notes within 3 ms. A note is alone when no other attack is that close. A chord is found when all its notes are, each within 50 ms. A note reported in addition does not cancel a chord: it is counted with the invented notes.
+
+In % of those played, with the range that holds 95 times out of 100. Second line: the gap to the best of the row on the same recordings. When its range contains 0, the test does not tell them apart.
+
+**As recorded**
+
+| | pianohear `standard` | pianohear `small` | ByteDance | Transkun | Basic Pitch |
+|---|--:|--:|--:|--:|--:|
+| Notes alone (1,049) | 75.1 [51.7; 95.2]<br>-2.3 [-3.3; -1.1] | 70.1 [46.8; 93.2]<br>-7.3 [-13.7; -2.9] | **77.4** [54.1; 96.7] | 68.7 [48.8; 89.3]<br>-8.7 [-18.5; -1.9] | 60.2 [39.7; 82.6]<br>-17.2 [-27.5; -10.2] |
+| Chords of 2 notes (405) | 81.7 [70.2; 92.1]<br>-2.2 [-5.4; 0.0] | 77.3 [65.3; 87.6]<br>-6.7 [-12.2; -2.2] | **84.0** [72.6; 93.7] | 64.0 [53.8; 73.3]<br>-20.0 [-26.1; -14.4] | 56.0 [45.9; 65.3]<br>-27.9 [-37.1; -20.3] |
+| Chords of 3 notes (227) | **79.3** [62.8; 90.9] | 69.6 [59.0; 80.0]<br>-9.7 [-19.7; +0.8] | 75.3 [63.5; 86.7]<br>-4.0 [-16.1; +8.2] | 57.7 [44.8; 68.7]<br>-21.6 [-30.6; -13.5] | 39.2 [26.6; 52.3]<br>-40.1 [-54.0; -27.0] |
+| Chords of 4 or more (300) | **71.3** [54.9; 84.5] | 56.3 [42.8; 69.3]<br>-15.0 [-20.3; -8.9] | 60.0 [49.1; 70.4]<br>-11.3 [-19.9; -2.7] | 49.0 [37.5; 60.3]<br>-22.3 [-38.0; -9.5] | 23.3 [15.9; 32.2]<br>-48.0 [-60.3; -35.6] |
+| Invented notes per minute | **36.0** [22.4; 52.9] | 43.0 [29.7; 58.1]<br>+7.0 [+1.0; +13.0] | 68.7 [52.7; 91.0]<br>+32.7 [+21.0; +45.1] | 64.0 [47.9; 82.0]<br>+28.0 [+17.4; +39.3] | 82.4 [66.1; 99.7]<br>+46.4 [+31.3; +63.3] |
+
+**Through simulated rooms and microphones**
+
+| | pianohear `standard` | pianohear `small` | ByteDance | Transkun | Basic Pitch |
+|---|--:|--:|--:|--:|--:|
+| Notes alone (1,049) | **71.5** [48.2; 94.0] | 64.9 [41.9; 89.8]<br>-6.6 [-11.7; -3.0] | 63.0 [41.3; 86.6]<br>-8.5 [-16.5; -2.6] | 66.6 [46.3; 88.0]<br>-4.9 [-10.8; -0.2] | 45.9 [29.8; 65.1]<br>-25.5 [-35.7; -16.8] |
+| Chords of 2 notes (405) | **77.8** [65.8; 87.9] | 68.4 [57.2; 79.6]<br>-9.4 [-15.1; -3.8] | 66.7 [55.6; 76.9]<br>-11.1 [-20.3; -2.2] | 61.7 [52.5; 70.4]<br>-16.0 [-21.8; -10.7] | 35.1 [22.6; 49.1]<br>-42.7 [-56.1; -30.8] |
+| Chords of 3 notes (227) | **73.1** [60.7; 83.3] | 56.4 [43.6; 67.0]<br>-16.7 [-27.5; -7.3] | 50.2 [31.0; 67.5]<br>-22.9 [-34.7; -12.6] | 51.1 [37.3; 63.3]<br>-22.0 [-31.5; -11.6] | 23.8 [11.0; 36.3]<br>-49.3 [-57.5; -41.9] |
+| Chords of 4 or more (300) | **58.3** [43.5; 72.6] | 41.7 [31.9; 51.8]<br>-16.7 [-25.6; -7.8] | 32.3 [19.5; 46.6]<br>-26.0 [-41.9; -12.8] | 44.0 [31.3; 54.5]<br>-14.3 [-28.9; -2.8] | 10.7 [4.5; 17.8]<br>-47.7 [-61.7; -34.8] |
+| Invented notes per minute | **38.0** [25.3; 52.7] | 48.0 [39.0; 57.4]<br>+10.0 [-0.9; +20.4] | 88.6 [68.9; 111.9]<br>+50.6 [+26.3; +76.9] | 64.7 [51.4; 77.0]<br>+26.7 [+14.3; +39.7] | 53.1 [42.0; 65.1]<br>+15.1 [-0.3; +30.3] |
+
+- **The settings matter as much as the detectors.** The thresholds give the best F1 on other recordings, not the same number of invented notes. Notes alone found (%) / chords of 4 or more found (%) / notes invented per minute:
+
+| | pianohear `standard` | pianohear `small` | ByteDance | Transkun | Basic Pitch |
+|---|--:|--:|--:|--:|--:|
+| As above, 0.25 s | 75 / 71 / 36 | 70 / 56 / 43 | 77 / 60 / 69 | 69 / 49 / 64 | 60 / 23 / 82 |
+| Answers after 0.15 s | 75 / 67 / 32 | 70 / 53 / 39 | 78 / 69 / 90 | 68 / 38 / 59 | 61 / 22 / 76 |
+| Answers after 0.4 s | 75 / 71 / 36 | 70 / 56 / 43 | 78 / 71 / 84 | 68 / 45 / 57 | 60 / 23 / 80 |
+| Settings of the authors | 76 / 68 / 25 | 68 / 32 / 21 | 79 / 76 / 143 | 66 / 38 / 43 | 62 / 30 / 132 |
+| Settings of the authors, simulated microphones | 70 / 48 / 24 | 59 / 20 / 18 | 70 / 55 / 222 | 63 / 32 / 42 | 52 / 13 / 86 |
+
+  The lead of `standard` over ByteDance on big chords, as recorded, holds only with the threshold chosen for 0.25 s. At 0.15 s and 0.4 s, the threshold of ByteDance lets more notes through, and the two are level. With the settings of their authors, ByteDance finds more of these chords and invents almost six times as many notes as `standard`. Through simulated microphones, it then invents nine times as many, and its advantage on these chords could be chance.
+- **The ranges are wide** because a few recordings hold most of the notes. `liz_et6`, a study by Liszt with 14 strikes per second, holds 245 of the 1,049 notes alone. `standard` finds 41 of them, `small` 32, ByteDance 47, Transkun 53, Basic Pitch 29; given the whole recording, Transkun still finds only 56. Without it, notes alone are found at 92.9, 87.4, 95.1, 83.1 and 75.0%.
+- At ± 100 ms, `standard` and ByteDance find as many notes alone (80.6 and 80.5%). Grouping within 30 ms, or from the first note of the chord, changes no figure by more than 1.5 points.
+
 ## Thresholds
 
 Each detector has a setting that trades missed notes against invented ones. We chose the one with the best F1 on other recordings (MAESTRO validation and SMD), then used it unchanged.

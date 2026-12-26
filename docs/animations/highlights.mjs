@@ -3,7 +3,7 @@ import { Stage, gradient, n, text, widthOf } from './stage.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url)));
 const { original: { live: SCORES }, delay: DELAY } = read('../comparison.json');
-const SINGLE = [5743, 5769]; // single notes found when listening freely: see "How well it works"
+const SINGLE = read('../results-by-kind.json').free.standard['one note'];
 if (Object.values(SCORES).some(({ f1 }) => f1 > SCORES['pianohear standard'].f1)) throw new Error('pianohear is no longer ahead: write the captions again.');
 
 const FIGURES = {

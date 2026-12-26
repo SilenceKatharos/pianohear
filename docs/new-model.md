@@ -23,7 +23,7 @@ The code and the models have separate versions. The code follows `package.json` 
 3. Rebuild the ONNX file: `python tools/export_onnx.py models/<name>`.
 4. Replace `test/reference/<name>.bin`: what the training code itself computes for the sound described in [test/reference](../test/reference/README.md). It proves that the conversion is exact.
 5. Run `npm test` and `python -m unittest discover test`. If `src` changed, run `npm run types` too: `types` is in the repository because people install from it.
-6. Measure both listening modes on the same recordings as before, and add the figures to [CHANGELOG.md](../CHANGELOG.md) and [MODEL_CARD.md](../MODEL_CARD.md). If something got worse, say so.
+6. Measure both listening modes on the same recordings as before, and add the figures to [CHANGELOG.md](../CHANGELOG.md), [MODEL_CARD.md](../MODEL_CARD.md) and [results-by-kind.json](results-by-kind.json). If something got worse, say so.
 7. If the training data changed, update [CREDITS.md](../CREDITS.md).
 8. Measure the new model against the others again, or say in the README which version the comparison is about ([comparison.md](comparison.md)).
 9. Make the pictures of the README again ([docs/animations](animations/README.md)) and check the sentences next to them.

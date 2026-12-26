@@ -44,13 +44,44 @@ Both are in this repository and come with the library. The code is the same: onl
 | Choose it for | the best accuracy | slow devices, or to save the battery |
 | Weights | 1.1 MB | 0.12 MB |
 | Work compared | 1 | about 0.25 |
-| Single notes found | 99.5% | 99.1% |
-| Chords and two hands, every note found | 87.3% | 79.8% |
 | Live F1 score, [against others](#compared-with-other-detectors) | 89.5 | 86.6 |
 | In JavaScript | `createDetector()` | `createDetector('small')` |
 | In Python | `Detector()` | `Detector('small')` |
 
-Notes and chords: when listening freely, `small` on one scene in three; details in the [model card](MODEL_CARD.md#results). Unless it says otherwise, the rest of this page is about `standard`.
+Unless it says otherwise, the rest of this page is about `standard`.
+
+## What each model gets right
+
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/kinds-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/kinds-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/kinds-dark.svg">
+  <img src="docs/images/kinds-light.svg" width="1000" alt="What each model gets right, in % of the times it was played. A chord counts only when every note is found. One note: listening freely, standard 99.5%, small 99.2%; score known, standard 99.8%, small 99.8%. Chord of 2 notes: listening freely, standard 99.4%, small 99.5%; score known, standard 100%, small 99.5%. Chord of 3 notes: listening freely, standard 97.1%, small 96.0%; score known, standard 98.8%, small 98.4%. Chord of 4 notes: listening freely, standard 64.1%, small 38.1%; score known, standard 83.8%, small 61.4%. Two hands: listening freely, standard 85.0%, small 77.9%; score known, standard 90.5%, small 86.7%. Wrong notes (noticed): listening freely, standard 98.3%, small 96.1%; score known, standard 95.9%, small 89.9%. False alarms (lowest is best): listening freely, standard 1.2%, small 1.2%; score known, standard 0.2%, small 0.2%.">
+</picture></p>
+
+**Single notes and chords of two or three notes are nearly always found. Chords of four notes are the hard part**, above all for `small`.
+
+- *Score known*: the application says which notes should come. The model then finds more.
+- *Two hands*: one note or a chord in the left hand, one note in the right.
+- *Wrong notes noticed*: another key was struck, and the model heard it. *False alarms*: the right keys were struck, and the model also reported a note that nobody played.
+
+<details>
+<summary>The same figures as text, with the number of times each was played</summary>
+
+| | Listening freely<br>`standard` | Listening freely<br>`small` | Score known<br>`standard` | Score known<br>`small` |
+|---|--:|--:|--:|--:|
+| One note | 99.5%<br>5,743 of 5,769 | 99.2%<br>1,897 of 1,913 | 99.8%<br>5,760 of 5,769 | 99.8%<br>1,909 of 1,913 |
+| Chord of 2 notes | 99.4%<br>615 of 619 | 99.5%<br>212 of 213 | 100%<br>619 of 619 | 99.5%<br>212 of 213 |
+| Chord of 3 notes | 97.1%<br>949 of 977 | 96.0%<br>309 of 322 | 98.8%<br>965 of 977 | 98.4%<br>317 of 322 |
+| Chord of 4 notes | 64.1%<br>397 of 619 | 38.1%<br>80 of 210 | 83.8%<br>519 of 619 | 61.4%<br>129 of 210 |
+| Two hands | 85.0%<br>1,010 of 1,188 | 77.9%<br>311 of 399 | 90.5%<br>1,075 of 1,188 | 86.7%<br>346 of 399 |
+| All chords and two hands | 87.3%<br>2,971 of 3,403 | 79.7%<br>912 of 1,144 | 93.4%<br>3,178 of 3,403 | 87.8%<br>1,004 of 1,144 |
+| Wrong notes, noticed | 98.3%<br>528 of 537 | 96.1%<br>172 of 179 | 95.9%<br>515 of 537 | 89.9%<br>161 of 179 |
+| False alarms, lowest is best | 1.2%<br>108 of 9,172 | 1.2%<br>36 of 3,057 | 0.2%<br>21 of 9,172 | 0.2%<br>6 of 3,057 |
+
+</details>
+
+Measured on two pianos that the models never heard in training, through simulated rooms and microphones. `small` was measured on one scene in three; on those same scenes, `standard` finds 99.6% of single notes and 88.1% of chords and two hands.
 
 ## What it hears
 
@@ -101,6 +132,46 @@ The F1 score goes from 0 to 100. It drops with every note missed and with every 
 - **On a whole recording, Transkun is better**: 93.7 against 91.7 for `standard`; `small` (87.9) is level with ByteDance (88.0). Transkun uses what follows each note, which pianohear never waits for. To transcribe finished recordings, choose Transkun.
 - **The three others are not made for live use.** Every 50 ms, we gave them only the sound already past. Their live scores are therefore a minimum, not what they could reach once adapted.
 - **Detectors designed for live use exist, and we have not measured them**: [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://doi.org/10.48550/arXiv.2303.04485), the [autoregressive models of Kwon, Jeong and Nam](https://doi.org/10.48550/arXiv.2404.06818) and the [low-latency model of Hu and colleagues](https://doi.org/10.48550/arXiv.2509.07586).
+
+### Notes alone and chords, live
+
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/comparison-chords-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/comparison-chords-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparison-chords-dark.svg">
+  <img src="docs/images/comparison-chords-light.svg" width="1000" alt="Notes alone and whole chords found live, in % of those played. The best of each row is marked. As recorded. Notes alone: pianohear standard 75%, pianohear small 70%, ByteDance 77%, Transkun 69%, Basic Pitch 60%; best of the row: ByteDance. Chords of 2 notes: pianohear standard 82%, pianohear small 77%, ByteDance 84%, Transkun 64%, Basic Pitch 56%; best of the row: ByteDance. Chords of 3 notes: pianohear standard 79%, pianohear small 70%, ByteDance 75%, Transkun 58%, Basic Pitch 39%; best of the row: pianohear standard. Chords of 4 or more: pianohear standard 71%, pianohear small 56%, ByteDance 60%, Transkun 49%, Basic Pitch 23%; best of the row: pianohear standard. Invented notes (per minute, lowest is best): pianohear standard 36, pianohear small 43, ByteDance 69, Transkun 64, Basic Pitch 82; best of the row: pianohear standard. Through simulated rooms and mics. Notes alone: pianohear standard 71%, pianohear small 65%, ByteDance 63%, Transkun 67%, Basic Pitch 46%; best of the row: pianohear standard. Chords of 2 notes: pianohear standard 78%, pianohear small 68%, ByteDance 67%, Transkun 62%, Basic Pitch 35%; best of the row: pianohear standard. Chords of 3 notes: pianohear standard 73%, pianohear small 56%, ByteDance 50%, Transkun 51%, Basic Pitch 24%; best of the row: pianohear standard. Chords of 4 or more: pianohear standard 58%, pianohear small 42%, ByteDance 32%, Transkun 44%, Basic Pitch 11%; best of the row: pianohear standard. Invented notes (per minute, lowest is best): pianohear standard 38, pianohear small 48, ByteDance 89, Transkun 65, Basic Pitch 53; best of the row: pianohear standard.">
+</picture></p>
+
+The same live test, at the same settings. Notes struck less than 50 ms apart make one chord, which counts only when all its notes are found.
+
+- **As recorded, `standard` and ByteDance are close.** ByteDance finds a few more notes alone. `standard` finds more of the big chords, but this depends on the settings: when ByteDance is allowed more wrong notes, it finds as many, or more. At the settings of the picture, it already invents almost twice as many notes as `standard`.
+- **Through simulated rooms and microphones, `standard` is first in every row**, at these settings.
+- **`small`** finds fewer notes alone than ByteDance on good recordings, and is level with it through simulated microphones. Everywhere, it finds more than Basic Pitch.
+- **Why less than the 99.5% above?** These are concert pieces, up to 14 strikes per second, and a note counts only within 50 ms of its label. One very fast study by Liszt holds 245 of the 1,049 notes alone, and no detector finds more than 53 of them. Without it, `standard` finds 93% and ByteDance 95%.
+
+<details>
+<summary>The same table as text, with the number of times each was played</summary>
+
+| | pianohear<br>`standard` | pianohear<br>`small` | ByteDance | Transkun | Basic Pitch |
+|---|--:|--:|--:|--:|--:|
+| **As recorded** | | | | | |
+| Notes alone (1,049) | 75% | 70% | **77%** | 69% | 60% |
+| Chords of 2 notes (405) | 82% ≈ | 77% | **84%** | 64% | 56% |
+| Chords of 3 notes (227) | **79%** | 70% ≈ | 75% ≈ | 58% | 39% |
+| Chords of 4 or more (300) | **71%** | 56% | 60% | 49% | 23% |
+| Invented notes, per minute, lowest is best | **36** | 43 | 69 | 64 | 82 |
+| **Through simulated rooms and mics** | | | | | |
+| Notes alone (1,049) | **71%** | 65% | 63% | 67% | 46% |
+| Chords of 2 notes (405) | **78%** | 68% | 67% | 62% | 35% |
+| Chords of 3 notes (227) | **73%** | 56% | 50% | 51% | 24% |
+| Chords of 4 or more (300) | **58%** | 42% | 32% | 44% | 11% |
+| Invented notes, per minute, lowest is best | **38** | 48 ≈ | 89 | 65 | 53 ≈ |
+
+≈ too close to the best to call. Ranges and other settings: [How the comparison was made](docs/comparison.md#notes-alone-and-chords).
+
+</details>
+
+### Accuracy, size and speed
 
 <p><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/comparison-table-narrow-dark.svg">
@@ -248,13 +319,7 @@ Open <http://localhost:8000/examples/browser/>, press Listen and play. [examples
 
 ## How well it works
 
-| | Listening freely | Score known |
-|---|--:|--:|
-| Single notes found | 99.5%<br>5,743 of 5,769 | 99.8%<br>5,760 of 5,769 |
-| Chords and two hands, every note found | 87.3%<br>2,971 of 3,403 | 93.4%<br>3,178 of 3,403 |
-| Reported notes that nobody played | 2.0%<br>about 1 per minute | |
-
-These figures come from two pianos that the model never heard in training, played through simulated rooms and microphones, with voices, noises and knocks. Of all the keys struck, 96.8% are found when listening freely. Concert pieces are harder: 88% of the notes in good recordings, 80% through simulated microphones, with 14 and 17 notes per minute that nobody played. The final test, on recordings kept apart from the start, comes next.
+[What each model gets right](#what-each-model-gets-right) comes from two pianos played through simulated rooms and microphones, with voices, noises and knocks. There, when listening freely, `standard` finds 96.8% of all the keys struck, and nobody played 2.0% of the notes it reports, about 1 per minute. Concert pieces are harder: 88% of the notes in good recordings, 80% through simulated microphones, with 14 and 17 notes per minute that nobody played. The final test, on recordings kept apart from the start, comes next.
 
 <!-- exam:table -->
 | | Final test of `standard 2.0.0`, score known |
@@ -275,7 +340,7 @@ These figures come from two pianos that the model never heard in training, playe
 `standard`, on recordings kept apart from the start and never used to choose anything. The figures come through the decision logic of the application that first used the model. It computes the same as this library, and gives the same counts on 424 other scenes: only the half second of silence that this library adds before each sound moves some notes by 0.02 s.
 <!-- /exam -->
 
-Four-note chords are the hardest: every note is found in two thirds of them when listening freely, five out of six with the score. Next comes a piano out of tune. Results by piano and by microphone are in the [model card](MODEL_CARD.md).
+After chords of four notes, a piano out of tune is the hardest. Results by piano and by microphone are in the [model card](MODEL_CARD.md).
 
 ## Limits
 
