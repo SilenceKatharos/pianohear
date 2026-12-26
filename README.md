@@ -84,6 +84,16 @@ The F1 score goes from 0 to 100. It drops with every note missed and with every 
 - **The three others are not made for live use.** Every 50 ms, we gave them only the sound already past. Their live scores are therefore a minimum, not what they could reach once adapted.
 - **Detectors designed for live use exist, and we have not measured them**: [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://doi.org/10.48550/arXiv.2303.04485), the [autoregressive models of Kwon, Jeong and Nam](https://doi.org/10.48550/arXiv.2404.06818) and the [low-latency model of Hu and colleagues](https://doi.org/10.48550/arXiv.2509.07586).
 
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/comparison-table-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/comparison-table-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparison-table-dark.svg">
+  <img src="docs/images/comparison-table-light.svg" width="1000" alt="The best of each row is marked. Live (F1 score): pianohear 89.5, ByteDance 86.3, Transkun 82.2, Basic Pitch 74.8; best of the row: pianohear. Live (simulated rooms and mics): pianohear 87.3, ByteDance 76.7, Transkun 81.1, Basic Pitch 65.3; best of the row: pianohear. Whole recording (F1 score): pianohear 91.7, ByteDance 88.0, Transkun 93.7, Basic Pitch 78.3; best of the row: Transkun. Whole recording (simulated rooms and mics): pianohear 88.9, ByteDance 77.5, Transkun 92.8, Basic Pitch 65.3; best of the row: Transkun. Model file (smallest is best): pianohear 1.1 MB, ByteDance 172 MB, Transkun 56 MB, Basic Pitch 0.23 MB; best of the row: Basic Pitch. Computing time (for 1 s of sound): pianohear 0.10 s, ByteDance 0.8 s, Transkun 1.5 s, Basic Pitch 0.04 s; best of the row: Basic Pitch. Runs in a browser (as published): pianohear yes, ByteDance no, Transkun no, Basic Pitch yes; best of the row: pianohear and Basic Pitch.">
+</picture></p>
+
+<details>
+<summary>The same table as text, with two more rows</summary>
+
 | | pianohear<br>`standard` | [ByteDance](https://github.com/bytedance/piano_transcription) | [Transkun](https://github.com/Yujia-Yan/Transkun) | [Basic Pitch](https://github.com/spotify/basic-pitch) |
 |---|--:|--:|--:|--:|
 | Live | **89.5** | 86.3 | 82.2 | 74.8 |
@@ -93,8 +103,10 @@ The F1 score goes from 0 to 100. It drops with every note missed and with every 
 | Model file | 1.1 MB | 172 MB | 56 MB | **0.23 MB** |
 | Computing time, for 1 s of sound | 0.10 s | 0.8 s | 1.5 s | **0.04 s** |
 | Works on | the sound so far | 10 s at a time | 16 s at a time | 2 s at a time |
-| Runs in | browser, Node, Python | Python | Python | browser, Node, Python |
+| Runs in | **browser, Node, Python** | Python | Python | **browser, Node, Python** |
 | Instruments | piano | piano | piano | **any** |
+
+</details>
 
 We measured this ourselves, on one upright piano (the MAPS collection). The concert recordings of MAESTRO are left out: the three others learned from them, in whole or in part. The four thresholds were set in the same way, on other recordings; with the thresholds it ships with, pianohear scores 90.2 live and 91.9 on whole recordings. [Method, list of excerpts and what makes the comparison imperfect](docs/comparison.md).
 

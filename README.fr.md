@@ -84,6 +84,16 @@ Le score F1 va de 0 à 100. Il baisse à chaque note manquée et à chaque note 
 - **Les trois autres ne sont pas faits pour le direct.** Toutes les 50 ms, nous leur avons donné seulement le son déjà passé. Leurs scores en direct sont donc un minimum, pas ce qu'ils atteindraient une fois adaptés.
 - **Des détecteurs pensés pour le direct existent, et nous ne les avons pas mesurés** : [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://doi.org/10.48550/arXiv.2303.04485), les [modèles autorégressifs de Kwon, Jeong et Nam](https://doi.org/10.48550/arXiv.2404.06818) et le [modèle à faible latence de Hu et ses collègues](https://doi.org/10.48550/arXiv.2509.07586).
 
+<p><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/comparison-table-fr-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/comparison-table-fr-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparison-table-fr-dark.svg">
+  <img src="docs/images/comparison-table-fr-light.svg" width="1000" alt="Le meilleur de chaque ligne est signalé. En direct (score F1) : pianohear 89,5, ByteDance 86,3, Transkun 82,2, Basic Pitch 74,8 ; meilleur de la ligne : pianohear. En direct (pièces et micros simulés) : pianohear 87,3, ByteDance 76,7, Transkun 81,1, Basic Pitch 65,3 ; meilleur de la ligne : pianohear. Enregistrement entier (score F1) : pianohear 91,7, ByteDance 88,0, Transkun 93,7, Basic Pitch 78,3 ; meilleur de la ligne : Transkun. Enregistrement entier (pièces et micros simulés) : pianohear 88,9, ByteDance 77,5, Transkun 92,8, Basic Pitch 65,3 ; meilleur de la ligne : Transkun. Fichier du modèle (le plus petit gagne) : pianohear 1,1 Mo, ByteDance 172 Mo, Transkun 56 Mo, Basic Pitch 0,23 Mo ; meilleur de la ligne : Basic Pitch. Temps de calcul (pour 1 s de son) : pianohear 0,10 s, ByteDance 0,8 s, Transkun 1,5 s, Basic Pitch 0,04 s ; meilleur de la ligne : Basic Pitch. Dans un navigateur (tel que publié) : pianohear oui, ByteDance non, Transkun non, Basic Pitch oui ; meilleur de la ligne : pianohear et Basic Pitch.">
+</picture></p>
+
+<details>
+<summary>Le même tableau en texte, avec deux lignes de plus</summary>
+
 | | pianohear<br>`standard` | [ByteDance](https://github.com/bytedance/piano_transcription) | [Transkun](https://github.com/Yujia-Yan/Transkun) | [Basic Pitch](https://github.com/spotify/basic-pitch) |
 |---|--:|--:|--:|--:|
 | En direct | **89,5** | 86,3 | 82,2 | 74,8 |
@@ -93,8 +103,10 @@ Le score F1 va de 0 à 100. Il baisse à chaque note manquée et à chaque note 
 | Fichier du modèle | 1,1 Mo | 172 Mo | 56 Mo | **0,23 Mo** |
 | Temps de calcul, pour 1 s de son | 0,10 s | 0,8 s | 1,5 s | **0,04 s** |
 | Travaille sur | le son déjà passé | 10 s à la fois | 16 s à la fois | 2 s à la fois |
-| Tourne dans | navigateur, Node, Python | Python | Python | navigateur, Node, Python |
+| Tourne dans | **navigateur, Node, Python** | Python | Python | **navigateur, Node, Python** |
 | Instruments | piano | piano | piano | **tous** |
+
+</details>
 
 C'est notre propre mesure, sur un seul piano droit (la collection MAPS). Les enregistrements de concert de MAESTRO sont écartés : les trois autres ont appris dessus, en tout ou en partie. Les quatre seuils ont été réglés de la même façon, sur d'autres enregistrements ; avec les seuils livrés, pianohear obtient 90,2 en direct et 91,9 sur un enregistrement entier. [Méthode, liste des extraits et ce qui rend la comparaison imparfaite](docs/comparison.md) (en anglais).
 

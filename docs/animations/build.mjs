@@ -7,10 +7,14 @@ import { drawExpect } from './expect.mjs';
 import { drawHero } from './hero.mjs';
 import { drawHighlights } from './highlights.mjs';
 import { THEMES } from './stage.mjs';
+import { drawTable } from './table.mjs';
 
 const PICTURES = { hero: drawHero, bach: (theme) => drawDemo('bach', theme), chopin: (theme) => drawDemo('chopin', theme), delay: drawDelay, expect: drawExpect,
   highlights: (theme) => drawHighlights(theme, 'en'), 'highlights-fr': (theme) => drawHighlights(theme, 'fr'),
   comparison: (theme) => drawComparison(theme, 'en'), 'comparison-fr': (theme) => drawComparison(theme, 'fr') };
+const STILL_PICTURES = { // nothing moves in them: one file each
+  'comparison-table': (theme) => drawTable(theme, 'en'), 'comparison-table-narrow': (theme) => drawTable(theme, 'en', { narrow: true }),
+  'comparison-table-fr': (theme) => drawTable(theme, 'fr'), 'comparison-table-fr-narrow': (theme) => drawTable(theme, 'fr', { narrow: true }) };
 const LIMIT = 300_000; // bytes
 
 const folder = new URL('../images/', import.meta.url);
@@ -21,6 +25,9 @@ for (const [name, draw] of Object.entries(PICTURES)) {
     write(`${name}-${mode}.svg`, moving);
     write(`${name}-${mode}-still.svg`, still);
   }
+}
+for (const [name, draw] of Object.entries(STILL_PICTURES)) {
+  for (const [mode, theme] of Object.entries(THEMES)) write(`${name}-${mode}.svg`, draw(theme).still);
 }
 
 function write(file, picture) {

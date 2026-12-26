@@ -37,5 +37,11 @@
     "wholeExcerpts": 92,
     "wholeNotes": 17396
   },
+  "models": {
+    "pianohear": { "megabytes": 1.1, "secondsPerSecond": 0.10, "browser": true },
+    "ByteDance": { "megabytes": 172, "secondsPerSecond": 0.8, "browser": false },
+    "Transkun": { "megabytes": 56, "secondsPerSecond": 1.5, "browser": false },
+    "Basic Pitch": { "megabytes": 0.23, "secondsPerSecond": 0.04, "browser": true }
+  },
   "delay": { "what": "median time in seconds between a note and its report, 179 excerpts of real music (MAESTRO and MAPS), thresholds of the library, computing not counted", "original": 0.13, "simulated": 0.14 }
 }

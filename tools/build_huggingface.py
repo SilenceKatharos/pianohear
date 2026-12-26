@@ -56,6 +56,7 @@ COPIED = [
     "CREDITS.md",
     "docs/noise-credits.txt",
     *(f"docs/images/{picture}-{version}.svg" for picture in ("hero", "highlights", "comparison") for version in ("light", "dark", "light-still", "dark-still")),
+    *(f"docs/images/comparison-table{width}-{mode}.svg" for width in ("", "-narrow") for mode in ("light", "dark")),
 ]
 # On the site, the page and its files have different addresses: relative ones do not work in every tag.
 FILES = "https://huggingface.co/SilenceKatharos/pianohear/resolve/main"

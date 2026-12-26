@@ -1,6 +1,6 @@
 # The pictures of the README
 
-Every note shown in `bach`, `chopin`, `delay` and `expect` comes from the model; `hero` is a drawing of the idea, `comparison` is drawn from the figures of [comparison.json](../comparison.json), and `highlights` repeats figures given lower in the page. After a change of model, make them again from the root of the repository:
+Every note shown in `bach`, `chopin`, `delay` and `expect` comes from the model; `hero` is a drawing of the idea, `comparison` and `comparison-table` are drawn from the figures of [comparison.json](../comparison.json), and `highlights` repeats figures given lower in the page. After a change of model, make them again from the root of the repository:
 
 ```sh
 node docs/animations/listen.mjs   # the model listens and writes heard.json; prints what it found and missed

@@ -51,19 +51,30 @@ test('the install commands and the CDN address name the version of the package',
   }
 });
 
-test('the comparison says the same in every document, and what its data file says', () => {
-  const { original, simulated } = JSON.parse(read('docs/comparison.json'));
+test('the comparison says the same in every document, in its pictures and in its data file', async () => {
+  const { describe, rows } = await import('../docs/animations/comparison-rows.mjs');
   const section = (file, title) => read(file).split(title)[1].split('\n## ')[0];
   const english = section('README.md', '## Compared with other detectors');
   assert.equal(section('MODEL_CARD.md', '## Compared with other detectors'), english);
   const french = section('README.fr.md', "## Comparé à d'autres détecteurs");
-  const rows = [original.live, simulated.live, original.whole, simulated.whole].map((scores) => {
-    const best = Math.max(...Object.values(scores).map(({ f1 }) => f1));
-    return Object.values(scores).map(({ f1 }) => (f1 === best ? `**${f1.toFixed(1)}**` : f1.toFixed(1))).join(' | ');
-  });
-  for (const row of rows) {
-    assert.ok(english.includes(`| ${row} |`), row);
-    assert.ok(french.includes(`| ${row.replaceAll('.', ',')} |`), row);
+  for (const [language, document, picture] of [['en', english, 'comparison-table'], ['fr', french, 'comparison-table-fr']]) {
+    const lines = rows(language);
+    for (const { label, cells } of lines.slice(0, -1)) {
+      assert.ok(cells.some(({ best }) => best), label);
+      const row = cells.map(({ text, best }) => (best ? `**${text}**` : text)).join(' | ');
+      assert.ok(document.includes(`| ${row} |`), row);
+    }
+    // The last row says yes or no; the table in words lists where each detector runs.
+    const places = document.match(/^\| (?:Runs in|Tourne dans) \|(.*)\|$/m)[1].split(' | ').map((cell) => cell.trim());
+    assert.deepEqual(places.map((cell) => cell.startsWith('**')), lines.at(-1).cells.map(({ best }) => best));
+    assert.deepEqual(places.map((cell) => /browser|navigateur/.test(cell)), lines.at(-1).cells.map(({ best }) => best));
+    assert.ok(document.includes(`alt="${describe(language)}"`), `${language}: alternative text`);
+    for (const version of ['light', 'dark', 'narrow-light', 'narrow-dark']) {
+      const file = `docs/images/${picture}-${version}.svg`;
+      assert.ok(document.includes(file), file);
+      assert.ok(read(file).includes(`<title>${describe(language)}</title>`), `${file}: run docs/animations/build.mjs`);
+      assert.equal(read(file).match(/fill="url\(#gold\)"/g).length, 1 + lines.flatMap(({ cells }) => cells).filter(({ best }) => best).length, `${file}: winners and legend`);
+    }
   }
 });
 
