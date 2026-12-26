@@ -47,7 +47,7 @@ Each detector has a setting that trades missed notes against invented ones. We c
 
 ## What makes it imperfect
 
-- None of the three others was designed for live use. Detectors that were exist, and we have not measured them: [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://arxiv.org/abs/2303.04485), the [autoregressive models of Kwon, Jeong and Nam](https://arxiv.org/abs/2404.06818) and the [low-latency model of Hu and colleagues](https://arxiv.org/abs/2509.07586).
+- None of the three others was designed for live use. Detectors that were exist, and we have not measured them: [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://doi.org/10.48550/arXiv.2303.04485), the [autoregressive models of Kwon, Jeong and Nam](https://doi.org/10.48550/arXiv.2404.06818) and the [low-latency model of Hu and colleagues](https://doi.org/10.48550/arXiv.2509.07586).
 - The live test cuts the sound in a way the other detectors never met in training. A version trained for it could do better.
 - The setting of Transkun was chosen on fewer excerpts than the others: 60 for whole recordings, 6 for the live test.
 - The training data of pianohear contain four pieces (from Piano Pedalling Techniques) that replay performances of SMD on another piano. Three of them are among the recordings on which the settings were chosen, which may favour pianohear a little. None is in the test itself.
