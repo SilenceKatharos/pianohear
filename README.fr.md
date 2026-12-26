@@ -13,7 +13,7 @@
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="docs/images/highlights-fr-dark-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/highlights-fr-light-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/highlights-fr-dark.svg">
-  <img src="docs/images/highlights-fr-light.svg" width="1000" alt="Score F1 en direct : 89,5, devant ByteDance, Transkun et Basic Pitch. Délai habituel sur de la vraie musique de piano, dans de bons enregistrements : 0,13 s. Taille du modèle : 1,1 Mo, sur l'appareil, sans serveur. Notes seules trouvées en écoute libre : 99,5 %.">
+  <img src="docs/images/highlights-fr-light.svg" width="1000" alt="Score F1 en direct : 89,5, devant ByteDance, Transkun et Basic Pitch. Délai habituel sur de la vraie musique de piano, dans de bons enregistrements : 0,13 s. Taille du modèle standard : 1,1 Mo, sur l'appareil, sans serveur. Notes seules trouvées en écoute libre : 99,5 %.">
 </picture></p>
 
 *[Read in English](README.md)*
@@ -46,10 +46,11 @@ Les deux sont dans ce dépôt et arrivent avec la bibliothèque. Le code est le 
 | Calcul comparé | 1 | environ 0,25 |
 | Notes seules trouvées | 99,5 % | 99,1 % |
 | Accords et deux mains, toutes les notes trouvées | 87,3 % | 79,8 % |
+| Score F1 en direct, [comparé aux autres](#comparé-à-dautres-détecteurs) | 89,5 | 86,6 |
 | En JavaScript | `createDetector()` | `createDetector('small')` |
 | En Python | `Detector()` | `Detector('small')` |
 
-Chiffres en écoute libre, `small` sur une scène sur trois : détail dans la [fiche des modèles](MODEL_CARD.md#results) (en anglais). Tout le reste de cette page parle de `standard`.
+Notes et accords : en écoute libre, `small` sur une scène sur trois ; détail dans la [fiche des modèles](MODEL_CARD.md#results) (en anglais). Sauf mention contraire, le reste de cette page parle de `standard`.
 
 ## Ce qu'il entend
 
@@ -90,13 +91,14 @@ Une note du Bach, vingt fois ralentie. Sur de la vraie musique de piano (179 ext
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="docs/images/comparison-fr-dark-still.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/comparison-fr-light-still.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparison-fr-dark.svg">
-  <img src="docs/images/comparison-fr-light.svg" width="1000" alt="Scores F1, sur une échelle de 0 à 100. En direct, 0,25 seconde après chaque note : pianohear 89,5, ByteDance 86,3, Transkun 82,2, Basic Pitch 74,8. Enregistrement entier : Transkun 93,7, pianohear 91,7, ByteDance 88,0, Basic Pitch 78,3.">
+  <img src="docs/images/comparison-fr-light.svg" width="1000" alt="Scores F1, sur une échelle de 0 à 100. En direct, 0,25 seconde après chaque note : pianohear standard 89,5, pianohear small 86,6, ByteDance 86,3, Transkun 82,2, Basic Pitch 74,8. Enregistrement entier : Transkun 93,7, pianohear standard 91,7, ByteDance 88,0, pianohear small 87,9, Basic Pitch 78,3.">
 </picture></p>
 
 Le score F1 va de 0 à 100. Il baisse à chaque note manquée et à chaque note inventée. Les traits fins montrent l'intervalle où tombe le score 95 fois sur 100.
 
-- **En direct, pianohear est devant ByteDance, Transkun et Basic Pitch** : 3,3 points de plus que le suivant [2,0 ; 4,6]. L'essai en direct est petit : 21 extraits de 20 secondes, 3 884 notes. Si l'on ajoute des concerts de MAESTRO, l'avance est de 1,7 point [0,5 ; 3,0].
-- **Sur un enregistrement entier, Transkun est meilleur** : 93,7 contre 91,7. Il se sert de ce qui suit chaque note, que pianohear n'attend jamais. Pour transcrire des enregistrements terminés, choisissez Transkun.
+- **En direct, `standard` est devant ByteDance, Transkun et Basic Pitch** : 3,3 points de plus que ByteDance [2,0 ; 4,6]. **`small` est à égalité avec ByteDance** (86,6 contre 86,3, trop proche pour trancher), et devant Transkun et Basic Pitch. L'essai en direct est petit : 21 extraits de 20 secondes, 3 884 notes. Si l'on ajoute des concerts de MAESTRO, `standard` garde 1,7 point d'avance [0,5 ; 3,0], et `small` est 2,0 points derrière ByteDance.
+- **À travers des pièces et des micros simulés**, `standard` reste devant. `small` perd davantage : il est devant ByteDance, mais pas nettement devant Transkun.
+- **Sur un enregistrement entier, Transkun est meilleur** : 93,7 contre 91,7 pour `standard` ; `small` (87,9) est à égalité avec ByteDance (88,0). Transkun se sert de ce qui suit chaque note, que pianohear n'attend jamais. Pour transcrire des enregistrements terminés, choisissez Transkun.
 - **Les trois autres ne sont pas faits pour le direct.** Toutes les 50 ms, nous leur avons donné seulement le son déjà passé. Leurs scores en direct sont donc un minimum, pas ce qu'ils atteindraient une fois adaptés.
 - **Des détecteurs pensés pour le direct existent, et nous ne les avons pas mesurés** : [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://doi.org/10.48550/arXiv.2303.04485), les [modèles autorégressifs de Kwon, Jeong et Nam](https://doi.org/10.48550/arXiv.2404.06818) et le [modèle à faible latence de Hu et ses collègues](https://doi.org/10.48550/arXiv.2509.07586).
 
@@ -104,27 +106,27 @@ Le score F1 va de 0 à 100. Il baisse à chaque note manquée et à chaque note 
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/comparison-table-fr-narrow-dark.svg">
   <source media="(max-width: 600px)" srcset="docs/images/comparison-table-fr-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/comparison-table-fr-dark.svg">
-  <img src="docs/images/comparison-table-fr-light.svg" width="1000" alt="Le meilleur de chaque ligne est signalé. En direct (score F1) : pianohear 89,5, ByteDance 86,3, Transkun 82,2, Basic Pitch 74,8 ; meilleur de la ligne : pianohear. En direct (pièces et micros simulés) : pianohear 87,3, ByteDance 76,7, Transkun 81,1, Basic Pitch 65,3 ; meilleur de la ligne : pianohear. Enregistrement entier (score F1) : pianohear 91,7, ByteDance 88,0, Transkun 93,7, Basic Pitch 78,3 ; meilleur de la ligne : Transkun. Enregistrement entier (pièces et micros simulés) : pianohear 88,9, ByteDance 77,5, Transkun 92,8, Basic Pitch 65,3 ; meilleur de la ligne : Transkun. Fichier du modèle (le plus petit gagne) : pianohear 1,1 Mo, ByteDance 172 Mo, Transkun 56 Mo, Basic Pitch 0,23 Mo ; meilleur de la ligne : Basic Pitch. Temps de calcul (pour 1 s de son) : pianohear 0,10 s, ByteDance 0,8 s, Transkun 1,5 s, Basic Pitch 0,04 s ; meilleur de la ligne : Basic Pitch. Dans un navigateur (tel que publié) : pianohear oui, ByteDance non, Transkun non, Basic Pitch oui ; meilleur de la ligne : pianohear et Basic Pitch.">
+  <img src="docs/images/comparison-table-fr-light.svg" width="1000" alt="Le meilleur de chaque ligne est signalé. En direct (score F1) : pianohear standard 89,5, pianohear small 86,6, ByteDance 86,3, Transkun 82,2, Basic Pitch 74,8 ; meilleur de la ligne : pianohear standard. En direct (pièces et micros simulés) : pianohear standard 87,3, pianohear small 82,3, ByteDance 76,7, Transkun 81,1, Basic Pitch 65,3 ; meilleur de la ligne : pianohear standard. Enregistrement entier (score F1) : pianohear standard 91,7, pianohear small 87,9, ByteDance 88,0, Transkun 93,7, Basic Pitch 78,3 ; meilleur de la ligne : Transkun. Enregistrement entier (pièces et micros simulés) : pianohear standard 88,9, pianohear small 82,7, ByteDance 77,5, Transkun 92,8, Basic Pitch 65,3 ; meilleur de la ligne : Transkun. Poids (en Mo, le plus petit gagne) : pianohear standard 1,1, pianohear small 0,12, ByteDance 81, Transkun 54, Basic Pitch 0,07 ; meilleur de la ligne : Basic Pitch. Temps de calcul (secondes, pour 1 s de son) : pianohear standard 0,10, pianohear small 0,04, ByteDance 0,8, Transkun 1,5, Basic Pitch 0,04 ; meilleur de la ligne : Basic Pitch. Dans un navigateur (tel que publié) : pianohear standard oui, pianohear small oui, ByteDance non, Transkun non, Basic Pitch oui ; meilleur de la ligne : pianohear standard et pianohear small et Basic Pitch.">
 </picture></p>
 
 <details>
 <summary>Le même tableau en texte, avec deux lignes de plus</summary>
 
-| | pianohear<br>`standard` | [ByteDance](https://github.com/bytedance/piano_transcription) | [Transkun](https://github.com/Yujia-Yan/Transkun) | [Basic Pitch](https://github.com/spotify/basic-pitch) |
-|---|--:|--:|--:|--:|
-| En direct | **89,5** | 86,3 | 82,2 | 74,8 |
-| En direct, pièces et micros simulés | **87,3** | 76,7 | 81,1 | 65,3 |
-| Enregistrement entier | 91,7 | 88,0 | **93,7** | 78,3 |
-| Entier, pièces et micros simulés | 88,9 | 77,5 | **92,8** | 65,3 |
-| Fichier du modèle | 1,1 Mo | 172 Mo | 56 Mo | **0,23 Mo** |
-| Temps de calcul, pour 1 s de son | 0,10 s | 0,8 s | 1,5 s | **0,04 s** |
-| Travaille sur | le son déjà passé | 10 s à la fois | 16 s à la fois | 2 s à la fois |
-| Tourne dans | **navigateur, Node, Python** | Python | Python | **navigateur, Node, Python** |
-| Instruments | piano | piano | piano | **tous** |
+| | pianohear<br>`standard` | pianohear<br>`small` | [ByteDance](https://github.com/bytedance/piano_transcription) | [Transkun](https://github.com/Yujia-Yan/Transkun) | [Basic Pitch](https://github.com/spotify/basic-pitch) |
+|---|--:|--:|--:|--:|--:|
+| En direct | **89,5** | 86,6 | 86,3 | 82,2 | 74,8 |
+| En direct, pièces et micros simulés | **87,3** | 82,3 | 76,7 | 81,1 | 65,3 |
+| Enregistrement entier | 91,7 | 87,9 | 88,0 | **93,7** | 78,3 |
+| Entier, pièces et micros simulés | 88,9 | 82,7 | 77,5 | **92,8** | 65,3 |
+| Poids, en Mo | 1,1 | 0,12 | 81 | 54 | **0,07** |
+| Temps de calcul en secondes, pour 1 s de son | 0,10 | 0,04 | 0,8 | 1,5 | **0,04** |
+| Travaille sur | le son déjà passé | le son déjà passé | 10 s à la fois | 16 s à la fois | 2 s à la fois |
+| Tourne dans | **navigateur, Node, Python** | **navigateur, Node, Python** | Python | Python | **navigateur, Node, Python** |
+| Instruments | piano | piano | piano | piano | **tous** |
 
 </details>
 
-C'est notre propre mesure, sur un seul piano droit (la collection MAPS). Les enregistrements de concert de MAESTRO sont écartés : les trois autres ont appris dessus, en tout ou en partie. Les quatre seuils ont été réglés de la même façon, sur d'autres enregistrements ; avec les seuils livrés, pianohear obtient 90,2 en direct et 91,9 sur un enregistrement entier. [Méthode, liste des extraits et ce qui rend la comparaison imparfaite](docs/comparison.md) (en anglais).
+C'est notre propre mesure, sur un seul piano droit (la collection MAPS). Les enregistrements de concert de MAESTRO sont écartés : les trois autres ont appris dessus, en tout ou en partie. Les cinq seuils ont été réglés de la même façon, sur d'autres enregistrements ; avec les seuils livrés, qui laissent passer moins de fausses notes, `standard` obtient 90,2 en direct et 91,9 sur un enregistrement entier, `small` 84,7 et 85,8. Les poids sont comptés seuls, 4 octets par nombre appris. Les temps de calcul sont arrondis : côte à côte, Basic Pitch est un peu plus rapide que `small`. [Méthode, liste des extraits et ce qui rend la comparaison imparfaite](docs/comparison.md) (en anglais).
 
 ## Installer
 

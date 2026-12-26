@@ -5,19 +5,19 @@ const { live, whole } = JSON.parse(readFileSync(new URL('../comparison.json', im
 const WORDS = {
   en: {
     live: 'Live, 0.25 s after each note', liveNote: 'only the sound already past', whole: 'Whole recording', wholeNote: 'the sound that follows is allowed', decimal: '.',
-    title: (l, w) => `F1 score of four detectors on an upright piano, from 0 to 100. Live: ${l}. Whole recording: ${w}.`,
+    title: (l, w) => `F1 scores of pianohear, in two sizes, and of three other detectors on an upright piano, from 0 to 100. Live: ${l}. Whole recording: ${w}.`,
   },
   fr: {
     live: 'En direct, 0,25 s après la note', liveNote: 'seulement le son déjà passé', whole: 'Enregistrement entier', wholeNote: 'la suite du son est permise', decimal: ',',
-    title: (l, w) => `Score F1 de quatre détecteurs sur un piano droit, de 0 à 100. En direct : ${l}. Enregistrement entier : ${w}.`,
+    title: (l, w) => `Scores F1 de pianohear, en deux tailles, et de trois autres détecteurs sur un piano droit, de 0 à 100. En direct : ${l}. Enregistrement entier : ${w}.`,
   },
 };
 const SECONDS = 14;
-const BAR = { from: 262, to: 850, thickness: 24 };
+const BAR = { from: 374, to: 850, thickness: 24 };
 const GLINT = 150; // width of the light that passes along the bars: the figures themselves never move
 const ROW = 62;
 const HEAD = 116;
-const PANEL = HEAD + 4 * ROW + 34;
+const PANEL = HEAD + Object.keys(live).length * ROW + 34;
 
 /** Two rankings on the same scale, which starts at 0: live, then with the whole recording. */
 export function drawComparison(theme, language) {
@@ -33,7 +33,7 @@ export function drawComparison(theme, language) {
   const panel = (scores, title, note, top, start) => {
     const rows = ranked(scores).map(([name, { f1, low, high }], i) => {
       const y = top + HEAD + i * ROW;
-      const own = name === 'pianohear';
+      const own = name.startsWith('pianohear'); // both sizes share the color of the family
       const length = at(f1) - BAR.from;
       const id = `b${n(top)}-${i}`;
       stage.define(`<clipPath id="${id}"><rect x="${BAR.from}" y="${y}" width="${n(length)}" height="${BAR.thickness}"/></clipPath>`);
@@ -44,10 +44,10 @@ export function drawComparison(theme, language) {
       return `<rect x="${BAR.from}" y="${y}" width="${BAR.to - BAR.from}" height="${BAR.thickness}" fill="${theme.track}"/>
 <g clip-path="url(#${id})"><rect x="${BAR.from - 10}" y="${y}" width="${n(length + 10)}" height="${BAR.thickness}" rx="5" fill="${own ? theme.note : theme.other}"/><rect ${passes} x="${BAR.from}" y="${y}" width="${GLINT}" height="${BAR.thickness}" fill="url(#glint)"/></g>
 ${range}
-${text(name, BAR.from - 20, y + 24, own ? 40 : 37, { anchor: 1, attributes: `fill="${own ? theme.ink : theme.quiet}"` })}
+${text(name, BAR.from - 20, y + 24, own ? 38 : 37, { anchor: 1, attributes: `fill="${own ? theme.ink : theme.quiet}"` })}
 ${text(number(f1), 996, y + 26, own ? 46 : 40, { anchor: 1, attributes: `fill="${own ? theme.ink : theme.quiet}"` })}`;
     });
-    const bottom = top + HEAD + 4 * ROW - 8;
+    const bottom = top + HEAD + rows.length * ROW - 8;
     return `${text(title, 2, top + 40, 42, { attributes: `fill="${theme.ink}"` })}
 ${text(note, 2, top + 80, 33, { attributes: `fill="${theme.quiet}"` })}
 ${rows.join('\n')}

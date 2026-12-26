@@ -4,10 +4,10 @@ import { Stage, gradient, n, text, widthOf } from './stage.mjs';
 const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url)));
 const { original: { live: SCORES }, delay: DELAY } = read('../comparison.json');
 const SINGLE = [5743, 5769]; // single notes found when listening freely: see "How well it works"
-if (Object.values(SCORES).some(({ f1 }) => f1 > SCORES.pianohear.f1)) throw new Error('pianohear is no longer ahead: write the captions again.');
+if (Object.values(SCORES).some(({ f1 }) => f1 > SCORES['pianohear standard'].f1)) throw new Error('pianohear is no longer ahead: write the captions again.');
 
 const FIGURES = {
-  score: SCORES.pianohear.f1.toFixed(1),
+  score: SCORES['pianohear standard'].f1.toFixed(1),
   delay: DELAY.original.toFixed(2),
   size: (statSync(new URL('../../models/standard/weights.bin', import.meta.url)).size / 1e6).toFixed(1),
   single: (100 * SINGLE[0] / SINGLE[1]).toFixed(1),
@@ -16,13 +16,13 @@ const WORDS = {
   en: [
     [FIGURES.score, 'live F1 score, ahead', 'of ByteDance, Transkun', 'and Basic Pitch'],
     [`${FIGURES.delay} s`, 'usual delay', 'on real piano music,', 'good recordings'],
-    [`${FIGURES.size} MB`, 'on your device,', 'no server'],
+    [`${FIGURES.size} MB`, 'standard model, on', 'your device, no server'],
     [`${FIGURES.single}%`, 'of single notes found,', 'listening freely'],
   ],
   fr: [
     [FIGURES.score, 'en direct (F1), devant', 'ByteDance, Transkun', 'et Basic Pitch'],
     [`${FIGURES.delay} s`, 'de délai habituel', 'sur de la vraie musique,', 'bons enregistrements'],
-    [`${FIGURES.size} Mo`, "sur l'appareil,", 'sans serveur'],
+    [`${FIGURES.size} Mo`, 'modèle standard, sur', "l'appareil, sans serveur"],
     [`${FIGURES.single} %`, 'des notes seules', 'en écoute libre'],
   ].map(([figure, ...rest]) => [figure.replace('.', ','), ...rest]),
 };
