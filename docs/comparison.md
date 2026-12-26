@@ -50,6 +50,7 @@ Each detector has a setting that trades missed notes against invented ones. We c
 - None of the three others was designed for live use. Detectors that were exist, and we have not measured them: [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://arxiv.org/abs/2303.04485), the [autoregressive models of Kwon, Jeong and Nam](https://arxiv.org/abs/2404.06818) and the [low-latency model of Hu and colleagues](https://arxiv.org/abs/2509.07586).
 - The live test cuts the sound in a way the other detectors never met in training. A version trained for it could do better.
 - The setting of Transkun was chosen on fewer excerpts than the others: 60 for whole recordings, 6 for the live test.
+- The training data of pianohear contain four pieces (from Piano Pedalling Techniques) that replay performances of SMD on another piano. Three of them are among the recordings on which the settings were chosen, which may favour pianohear a little. None is in the test itself.
 - ByteDance receives sounds brought to the same peak level, without which the faint ones would harm it. Transkun does this by itself, pianohear needs the level as recorded. The effect on Basic Pitch was not measured.
 - Basic Pitch transcribes every instrument; the piano is only one of its uses.
 - Computing times: one core of an i7-12800HX in use by other programs, within about 20%. That of pianohear is the JavaScript library, the others run in Python.

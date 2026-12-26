@@ -31,7 +31,7 @@ The F1 score goes from 0 to 100. It drops with every note missed and with every 
 - **Live, pianohear is ahead of ByteDance, Transkun and Basic Pitch**: 3.3 points more than the next one [2.0; 4.6]. The live test is small: 21 excerpts of 20 seconds, 3,884 notes. With concerts from MAESTRO added, the lead is 1.7 points [0.5; 3.0].
 - **On a whole recording, Transkun is better**: 93.7 against 91.7. It uses what follows each note, which pianohear never waits for. To transcribe finished recordings, choose Transkun.
 - **The three others are not made for live use.** Every 50 ms, we gave them only the sound already past. Their live scores are therefore a minimum, not what they could reach once adapted.
-- **Detectors designed for live use exist, and we have not measured them**: [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://arxiv.org/abs/2303.04485), the [autoregressive models of Kwon, Jeong and Nam](https://arxiv.org/abs/2404.06818) and the [low-latency model of Hu and colleagues](https://arxiv.org/abs/2509.07586).
+- **Detectors designed for live use exist, and we have not measured them**: [Mobile-AMT](https://eurasip.org/Proceedings/Eusipco/Eusipco2024/pdfs/0000036.pdf), [Onsets and Velocities](https://doi.org/10.48550/arXiv.2303.04485), the [autoregressive models of Kwon, Jeong and Nam](https://doi.org/10.48550/arXiv.2404.06818) and the [low-latency model of Hu and colleagues](https://doi.org/10.48550/arXiv.2509.07586).
 
 | | pianohear<br>`standard` | [ByteDance](https://github.com/bytedance/piano_transcription) | [Transkun](https://github.com/Yujia-Yan/Transkun) | [Basic Pitch](https://github.com/spotify/basic-pitch) |
 |---|--:|--:|--:|--:|
