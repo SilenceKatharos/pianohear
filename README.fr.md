@@ -35,6 +35,22 @@ Jouez le do du milieu, vous recevez :
 
 `time` est l'instant de l'attaque, en secondes depuis le début du son. Les noms suivent l'usage anglais : C est do, D est ré, et ainsi de suite jusqu'à B, si.
 
+## Deux modèles
+
+Les deux sont dans ce dépôt et arrivent avec la bibliothèque. Le code est le même : seul le nom change.
+
+| | `standard` | `small` |
+|---|--:|--:|
+| À choisir pour | la meilleure précision | les appareils lents, ou pour ménager la batterie |
+| Poids | 1,1 Mo | 0,12 Mo |
+| Calcul comparé | 1 | environ 0,25 |
+| Notes seules trouvées | 99,5 % | 99,1 % |
+| Accords et deux mains, toutes les notes trouvées | 87,3 % | 79,8 % |
+| En JavaScript | `createDetector()` | `createDetector('small')` |
+| En Python | `Detector()` | `Detector('small')` |
+
+Chiffres en écoute libre, `small` sur une scène sur trois : détail dans la [fiche des modèles](MODEL_CARD.md#results) (en anglais). Tout le reste de cette page parle de `standard`.
+
 ## Ce qu'il entend
 
 <p><picture>
@@ -272,7 +288,6 @@ Les accords de quatre notes sont les plus difficiles : toutes leurs notes sont t
 ## Bon à savoir
 
 - **Ne traitez pas le son** avant de le donner : ni normalisation, ni réduction de bruit, ni gain automatique. `listen()` demande déjà un son brut au navigateur.
-- **Deux modèles.** `createDetector({ model: 'small' })` fait la même chose avec environ quatre fois moins de calcul et un fichier neuf fois plus petit, pour les appareils lents. Il laisse échapper plus d'accords.
 - **Navigateurs** : Chrome 92, Firefox 90, Safari 15.4, ou plus récents. Safari avant 16.4 est plus lent : il n'a pas WebAssembly SIMD.
 - **Empaqueteurs** : Vite (construction) et webpack 5 copient d'eux-mêmes les fichiers du modèle. Le serveur de développement de Vite (essayé avec les versions 6 et 7) demande `optimizeDeps: { exclude: ['pianohear'] }` dans `vite.config.js` : sans cela, `createDetector()` échoue avec un message sur du JSON. esbuild ne les copie pas : voir [Another model](docs/advanced.md#another-model) (en anglais), qui vaut aussi pour tout autre outil.
 - **Politique de sécurité** (CSP) : la page doit avoir `'wasm-unsafe-eval'` dans `script-src`, sinon `createDetector()` échoue. Depuis un CDN, son adresse doit aussi figurer dans `script-src` et `connect-src`. Avec une politique stricte (`'self'`), la construction de Vite met les petits fichiers, comme le worklet et `model.json`, en adresses `data:`, que la politique refuse : mettez `build.assetsInlineLimit: 0` (essayé avec Vite 6.4).

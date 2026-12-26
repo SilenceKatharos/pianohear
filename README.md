@@ -35,6 +35,22 @@ Play middle C and you get:
 
 `time` is the moment of the attack, in seconds from the start of the sound.
 
+## Two models
+
+Both are in this repository and come with the library. The code is the same: only the name changes.
+
+| | `standard` | `small` |
+|---|--:|--:|
+| Choose it for | the best accuracy | slow devices, or to save the battery |
+| Weights | 1.1 MB | 0.12 MB |
+| Work compared | 1 | about 0.25 |
+| Single notes found | 99.5% | 99.1% |
+| Chords and two hands, every note found | 87.3% | 79.8% |
+| In JavaScript | `createDetector()` | `createDetector('small')` |
+| In Python | `Detector()` | `Detector('small')` |
+
+Figures when listening freely, `small` on one scene in three: details in the [model card](MODEL_CARD.md#results). Everything else on this page is about `standard`.
+
 ## What it hears
 
 <p><picture>
@@ -272,7 +288,6 @@ Four-note chords are the hardest: every note is found in two thirds of them when
 ## Good to know
 
 - **Do not process the sound** before giving it: no normalisation, noise reduction or automatic gain. `listen()` already asks the browser for raw sound.
-- **Two models.** `createDetector({ model: 'small' })` does the same with about a quarter of the work and a file nine times smaller, for slow devices. It misses more chords.
 - **Browsers**: Chrome 92, Firefox 90, Safari 15.4, or later. Safari before 16.4 is slower: it lacks WebAssembly SIMD.
 - **Bundlers**: Vite (build) and webpack 5 copy the model files by themselves. Vite's development server (tried with versions 6 and 7) needs `optimizeDeps: { exclude: ['pianohear'] }` in `vite.config.js`: without it, `createDetector()` fails with a message about JSON. esbuild does not copy them: see [Another model](docs/advanced.md#another-model), which also works for any other tool.
 - **Security policy** (CSP): the page needs `'wasm-unsafe-eval'` in `script-src`, or `createDetector()` fails. From a CDN, its address must also be in `script-src` and `connect-src`. With a strict policy (`'self'`), Vite's build inlines small files, such as the worklet and `model.json`, as `data:` addresses, which the policy refuses: set `build.assetsInlineLimit: 0` (tried with Vite 6.4).
