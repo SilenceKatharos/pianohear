@@ -1,0 +1,46 @@
+{
+  "model": "standard 2.0.0",
+  "main": {
+    "single": [
+      10288,
+      10398
+    ],
+    "chords": [
+      5656,
+      5994
+    ],
+    "wrongNoticed": [
+      1134,
+      1240
+    ],
+    "falseAlarms": [
+      42,
+      16392
+    ],
+    "medianDelay": 0.12
+  },
+  "devices": {
+    "single": {
+      "percent": 99.0,
+      "of": 14846,
+      "worst": 98.3
+    },
+    "chords": {
+      "percent": 91.9,
+      "of": 9241,
+      "worst": 81.3,
+      "worstName": "poor microphone",
+      "worstNameFr": "micro médiocre"
+    }
+  },
+  "videos": {
+    "single": [
+      588,
+      590
+    ],
+    "chords": [
+      633,
+      636
+    ]
+  }
+}

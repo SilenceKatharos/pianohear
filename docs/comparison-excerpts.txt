@@ -1,0 +1,93 @@
+# The 92 excerpts of MAPS used by docs/comparison.md: file, first second scored (each lasts 20 s), and "live" for the 21 of the live test.
+MAPS_MUS-alb_se2_ENSTDkCl.wav	33.921
+MAPS_MUS-alb_se2_ENSTDkCl.wav	58.921	live
+MAPS_MUS-alb_se2_ENSTDkCl.wav	188.921
+MAPS_MUS-bk_xmas1_ENSTDkAm.wav	45.028
+MAPS_MUS-bk_xmas1_ENSTDkAm.wav	80.028
+MAPS_MUS-bk_xmas1_ENSTDkAm.wav	230.028
+MAPS_MUS-bk_xmas1_ENSTDkCl.wav	20.151
+MAPS_MUS-bk_xmas1_ENSTDkCl.wav	80.151	live
+MAPS_MUS-bk_xmas1_ENSTDkCl.wav	315.151
+MAPS_MUS-bk_xmas4_ENSTDkCl.wav	35.715	live
+MAPS_MUS-bk_xmas4_ENSTDkCl.wav	80.715
+MAPS_MUS-bk_xmas4_ENSTDkCl.wav	170.715
+MAPS_MUS-bk_xmas5_ENSTDkCl.wav	74.034	live
+MAPS_MUS-bk_xmas5_ENSTDkCl.wav	139.034
+MAPS_MUS-bk_xmas5_ENSTDkCl.wav	359.034
+MAPS_MUS-chpn_op33_2_ENSTDkAm.wav	18.259
+MAPS_MUS-chpn_op33_2_ENSTDkAm.wav	73.259
+MAPS_MUS-chpn_op33_2_ENSTDkAm.wav	118.259	live
+MAPS_MUS-chpn_op35_1_ENSTDkAm.wav	54.429
+MAPS_MUS-chpn_op35_1_ENSTDkAm.wav	209.429
+MAPS_MUS-chpn_op35_1_ENSTDkAm.wav	329.429	live
+MAPS_MUS-chpn_op7_1_ENSTDkAm.wav	24.073
+MAPS_MUS-chpn_op7_1_ENSTDkAm.wav	49.073
+MAPS_MUS-chpn_op7_1_ENSTDkAm.wav	79.073
+MAPS_MUS-deb_menu_ENSTDkCl.wav	55.004
+MAPS_MUS-deb_menu_ENSTDkCl.wav	170.004
+MAPS_MUS-deb_menu_ENSTDkCl.wav	215.004	live
+MAPS_MUS-liz_et6_ENSTDkCl.wav	12.963
+MAPS_MUS-liz_et6_ENSTDkCl.wav	42.963
+MAPS_MUS-liz_et6_ENSTDkCl.wav	207.963	live
+MAPS_MUS-liz_rhap02_ENSTDkAm.wav	129.953
+MAPS_MUS-liz_rhap02_ENSTDkAm.wav	189.953
+MAPS_MUS-liz_rhap02_ENSTDkAm.wav	279.953
+MAPS_MUS-liz_rhap09_ENSTDkAm.wav	15.915
+MAPS_MUS-liz_rhap09_ENSTDkAm.wav	510.915
+MAPS_MUS-liz_rhap09_ENSTDkAm.wav	560.915
+MAPS_MUS-liz_rhap09_ENSTDkCl.wav	289.558
+MAPS_MUS-liz_rhap09_ENSTDkCl.wav	364.558
+MAPS_MUS-liz_rhap09_ENSTDkCl.wav	554.558
+MAPS_MUS-liz_rhap12_ENSTDkAm.wav	90.774
+MAPS_MUS-liz_rhap12_ENSTDkAm.wav	125.774	live
+MAPS_MUS-liz_rhap12_ENSTDkAm.wav	250.774
+MAPS_MUS-muss_1_ENSTDkAm.wav	10.979
+MAPS_MUS-muss_1_ENSTDkAm.wav	95.979	live
+MAPS_MUS-muss_1_ENSTDkAm.wav	185.979
+MAPS_MUS-mz_311_1_ENSTDkCl.wav	47.880
+MAPS_MUS-mz_311_1_ENSTDkCl.wav	172.880
+MAPS_MUS-mz_311_1_ENSTDkCl.wav	207.880
+MAPS_MUS-mz_331_2_ENSTDkCl.wav	2.722
+MAPS_MUS-mz_331_2_ENSTDkCl.wav	237.722	live
+MAPS_MUS-mz_331_2_ENSTDkCl.wav	322.722
+MAPS_MUS-mz_331_3_ENSTDkCl.wav	83.923
+MAPS_MUS-mz_331_3_ENSTDkCl.wav	108.923
+MAPS_MUS-mz_331_3_ENSTDkCl.wav	143.923
+MAPS_MUS-mz_332_2_ENSTDkCl.wav	99.823
+MAPS_MUS-mz_332_2_ENSTDkCl.wav	154.823
+MAPS_MUS-mz_332_2_ENSTDkCl.wav	214.823	live
+MAPS_MUS-mz_333_2_ENSTDkCl.wav	34.183
+MAPS_MUS-mz_333_2_ENSTDkCl.wav	424.183
+MAPS_MUS-mz_333_2_ENSTDkCl.wav	469.183	live
+MAPS_MUS-mz_333_3_ENSTDkCl.wav	223.140
+MAPS_MUS-mz_333_3_ENSTDkCl.wav	273.140	live
+MAPS_MUS-mz_333_3_ENSTDkCl.wav	328.140
+MAPS_MUS-mz_545_3_ENSTDkCl.wav	24.523
+MAPS_MUS-mz_545_3_ENSTDkCl.wav	59.523
+MAPS_MUS-mz_545_3_ENSTDkCl.wav	84.523
+MAPS_MUS-mz_570_1_ENSTDkCl.wav	24.258	live
+MAPS_MUS-mz_570_1_ENSTDkCl.wav	289.258
+MAPS_MUS-mz_570_1_ENSTDkCl.wav	444.258
+MAPS_MUS-pathetique_1_ENSTDkCl.wav	112.156	live
+MAPS_MUS-pathetique_1_ENSTDkCl.wav	227.156
+MAPS_MUS-pathetique_1_ENSTDkCl.wav	357.156
+MAPS_MUS-schu_143_1_ENSTDkAm.wav	58.194	live
+MAPS_MUS-schu_143_1_ENSTDkAm.wav	533.194
+MAPS_MUS-schu_143_1_ENSTDkAm.wav	583.194
+MAPS_MUS-schu_143_3_ENSTDkCl.wav	54.590
+MAPS_MUS-schu_143_3_ENSTDkCl.wav	119.590	live
+MAPS_MUS-schu_143_3_ENSTDkCl.wav	219.590
+MAPS_MUS-schuim-1_ENSTDkCl.wav	97.361
+MAPS_MUS-schuim-1_ENSTDkCl.wav	317.361
+MAPS_MUS-schuim-1_ENSTDkCl.wav	417.361
+MAPS_MUS-scn15_11_ENSTDkCl.wav	13.434
+MAPS_MUS-scn15_11_ENSTDkCl.wav	38.434	live
+MAPS_MUS-ty_maerz_ENSTDkCl.wav	27.358
+MAPS_MUS-ty_maerz_ENSTDkCl.wav	62.358
+MAPS_MUS-ty_maerz_ENSTDkCl.wav	102.358	live
+MAPS_MUS-ty_mai_ENSTDkAm.wav	3.520
+MAPS_MUS-ty_mai_ENSTDkAm.wav	58.520
+MAPS_MUS-ty_mai_ENSTDkAm.wav	153.520
+MAPS_MUS-ty_mai_ENSTDkCl.wav	59.151
+MAPS_MUS-ty_mai_ENSTDkCl.wav	139.151
+MAPS_MUS-ty_mai_ENSTDkCl.wav	164.151	live

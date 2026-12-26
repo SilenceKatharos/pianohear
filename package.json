@@ -1,0 +1,28 @@
+{
+  "name": "pianohear",
+  "version": "0.2.0",
+  "description": "Hears which piano keys are being played: sound in, notes out. A small neural network that runs live on any device.",
+  "keywords": ["piano", "music", "transcription", "onset", "midi", "microphone", "audio"],
+  "license": "MIT",
+  "author": "SilenceKatharos",
+  "repository": { "type": "git", "url": "git+https://github.com/SilenceKatharos/pianohear.git" },
+  "type": "module",
+  "sideEffects": ["./src/microphone-worklet.js"],
+  "exports": {
+    ".": { "types": "./types/index.d.ts", "default": "./src/index.js" },
+    "./advanced": { "types": "./types/advanced.d.ts", "default": "./src/advanced.js" },
+    "./models/*": "./models/*",
+    "./microphone-worklet.js": "./src/microphone-worklet.js"
+  },
+  "files": ["src", "types", "models/*/model.json", "models/*/weights.bin", "docs/*.md", "docs/comparison.json", "docs/comparison-excerpts.txt", "docs/noise-credits.txt", "CREDITS.md", "MODEL_CARD.md", "CHANGELOG.md", "README.fr.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test",
+    "check": "tsc",
+    "types": "tsc --noEmit false --emitDeclarationOnly --outDir types"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.6.0"
+  }
+}

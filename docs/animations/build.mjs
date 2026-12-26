@@ -1,0 +1,30 @@
+// Draws every picture of the README, for light and dark pages: node docs/animations/build.mjs
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { drawComparison } from './comparison.mjs';
+import { drawDelay } from './delay.mjs';
+import { drawDemo } from './demo.mjs';
+import { drawExpect } from './expect.mjs';
+import { drawHero } from './hero.mjs';
+import { drawHighlights } from './highlights.mjs';
+import { THEMES } from './stage.mjs';
+
+const PICTURES = { hero: drawHero, bach: (theme) => drawDemo('bach', theme), chopin: (theme) => drawDemo('chopin', theme), delay: drawDelay, expect: drawExpect,
+  highlights: (theme) => drawHighlights(theme, 'en'), 'highlights-fr': (theme) => drawHighlights(theme, 'fr'),
+  comparison: (theme) => drawComparison(theme, 'en'), 'comparison-fr': (theme) => drawComparison(theme, 'fr') };
+const LIMIT = 300_000; // bytes
+
+const folder = new URL('../images/', import.meta.url);
+mkdirSync(folder, { recursive: true });
+for (const [name, draw] of Object.entries(PICTURES)) {
+  for (const [mode, theme] of Object.entries(THEMES)) {
+    const { moving, still } = draw(theme);
+    write(`${name}-${mode}.svg`, moving);
+    write(`${name}-${mode}-still.svg`, still);
+  }
+}
+
+function write(file, picture) {
+  if (picture.length > LIMIT) throw new Error(`${file} is too heavy: ${picture.length} bytes`);
+  writeFileSync(new URL(file, folder), picture);
+  console.log(`${file}  ${Math.ceil(picture.length / 1000)} kB`);
+}

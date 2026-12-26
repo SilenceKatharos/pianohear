@@ -1,0 +1,4 @@
+[
+  {"file": "melody.wav", "notes": [{"midi": 60, "time": 0.3}, {"midi": 62, "time": 0.65}, {"midi": 64, "time": 1.0}, {"midi": 65, "time": 1.35}, {"midi": 67, "time": 1.7}, {"midi": 69, "time": 2.05}, {"midi": 71, "time": 2.4}, {"midi": 72, "time": 2.75}]},
+  {"file": "chords.wav", "notes": [{"midi": 48, "time": 0.3}, {"midi": 64, "time": 0.3}, {"midi": 67, "time": 0.3}, {"midi": 53, "time": 1.1}, {"midi": 60, "time": 1.1}, {"midi": 69, "time": 1.1}, {"midi": 43, "time": 1.9}, {"midi": 59, "time": 1.9}, {"midi": 62, "time": 1.9}, {"midi": 65, "time": 1.9}, {"midi": 48, "time": 2.7}, {"midi": 60, "time": 2.7}, {"midi": 64, "time": 2.7}, {"midi": 67, "time": 2.7}]}
+]

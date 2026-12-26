@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pianohear"
+version = "0.2.0"
+description = "Hears which piano keys are being played: sound in, notes out. A small neural network that runs live on any device."
+readme = "python/README.md"
+license = { text = "MIT" }
+authors = [{ name = "SilenceKatharos" }]
+requires-python = ">=3.9"
+dependencies = ["numpy", "onnxruntime"]
+keywords = ["piano", "music", "transcription", "onset", "midi", "audio"]
+
+[project.urls]
+Homepage = "https://github.com/SilenceKatharos/pianohear"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/pianohear"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"models/standard/model.onnx" = "pianohear/models/standard/model.onnx"
+"models/standard/model.json" = "pianohear/models/standard/model.json"
+"models/small/model.onnx" = "pianohear/models/small/model.onnx"
+"models/small/model.json" = "pianohear/models/small/model.json"
+"CREDITS.md" = "pianohear/CREDITS.md"
+"docs/noise-credits.txt" = "pianohear/docs/noise-credits.txt"
+
+[tool.hatch.build.targets.sdist]
+include = ["python", "models", "LICENSE", "CREDITS.md", "MODEL_CARD.md", "docs/noise-credits.txt"]
