@@ -1,46 +1,124 @@
 {
-  "model": "standard 2.0.0",
+  "model": "standard 2.1.0",
   "main": {
     "single": [
-      10288,
+      10299,
       10398
     ],
     "chords": [
-      5656,
+      5772,
       5994
     ],
     "wrongNoticed": [
-      1134,
+      1087,
       1240
     ],
     "falseAlarms": [
-      42,
+      13,
       16392
+    ],
+    "mistakesAccepted": [
+      5,
+      790
     ],
     "medianDelay": 0.12
   },
   "devices": {
     "single": {
-      "percent": 99.0,
+      "percent": 99.1,
       "of": 14846,
-      "worst": 98.3
+      "worst": 98.2
     },
     "chords": {
-      "percent": 91.9,
+      "percent": 94.2,
       "of": 9241,
-      "worst": 81.3,
+      "worst": 88.9,
       "worstName": "poor microphone",
       "worstNameFr": "micro médiocre"
-    }
+    },
+    "wrongNoticed": [
+      1353,
+      1589
+    ],
+    "falseAlarms": [
+      18,
+      24087
+    ],
+    "mistakesAccepted": [
+      10,
+      1074
+    ]
   },
   "videos": {
     "single": [
-      588,
+      590,
       590
     ],
     "chords": [
-      633,
+      635,
       636
     ]
+  },
+  "previous": {
+    "model": "standard 2.0.0",
+    "main": {
+      "single": [
+        10288,
+        10398
+      ],
+      "chords": [
+        5656,
+        5994
+      ],
+      "wrongNoticed": [
+        1134,
+        1240
+      ],
+      "falseAlarms": [
+        42,
+        16392
+      ],
+      "mistakesAccepted": [
+        5,
+        790
+      ],
+      "medianDelay": 0.12
+    },
+    "devices": {
+      "single": {
+        "percent": 99.0,
+        "of": 14846,
+        "worst": 98.3
+      },
+      "chords": {
+        "percent": 91.9,
+        "of": 9241,
+        "worst": 81.3,
+        "worstName": "poor microphone",
+        "worstNameFr": "micro médiocre"
+      },
+      "wrongNoticed": [
+        1406,
+        1589
+      ],
+      "falseAlarms": [
+        73,
+        24087
+      ],
+      "mistakesAccepted": [
+        3,
+        1074
+      ]
+    },
+    "videos": {
+      "single": [
+        588,
+        590
+      ],
+      "chords": [
+        633,
+        636
+      ]
+    }
   }
 }

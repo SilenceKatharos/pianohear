@@ -1,45 +1,45 @@
 {
   "measure": "F1 in percent at +-50 ms, with the range that holds 95 times out of 100 (recordings drawn again); gap and gapWithSmall: distance to pianohear standard and small on the same recordings",
   "versions": {
-    "pianohear standard": "2.0.0",
-    "pianohear small": "1.0.0"
+    "pianohear standard": "2.1.0",
+    "pianohear small": "2.0.0"
   },
   "original": {
     "live": {
-      "pianohear standard": { "f1": 89.5, "low": 82.3, "high": 94.8, "found": 86.3, "precision": 93.0 },
-      "pianohear small": { "f1": 86.6, "low": 79.4, "high": 91.8, "found": 82.2, "precision": 91.4 },
-      "ByteDance": { "f1": 86.3, "low": 79.8, "high": 91.1, "found": 85.2, "precision": 87.3, "gap": [ -3.3, -4.6, -2.0 ], "gapWithSmall": [ -0.3, -2.2, 1.5 ] },
-      "Transkun": { "f1": 82.2, "low": 76.4, "high": 86.8, "found": 77.8, "precision": 87.1, "gap": [ -7.4, -9.3, -5.1 ], "gapWithSmall": [ -4.4, -6.5, -2.1 ] },
-      "Basic Pitch": { "f1": 74.8, "low": 68.2, "high": 80.0, "found": 68.6, "precision": 82.2, "gap": [ -14.8, -17.9, -12.1 ], "gapWithSmall": [ -11.8, -13.8, -9.9 ] }
+      "pianohear standard": { "f1": 90.4, "low": 83.4, "high": 95.4, "found": 87.1, "precision": 94.0 },
+      "pianohear small": { "f1": 88.1, "low": 81.0, "high": 93.3, "found": 85.0, "precision": 91.4 },
+      "ByteDance": { "f1": 86.3, "low": 79.8, "high": 91.1, "found": 85.2, "precision": 87.3, "gap": [ -4.2, -5.4, -3.0 ], "gapWithSmall": [ -1.8, -3.6, 0.1 ] },
+      "Transkun": { "f1": 82.2, "low": 76.4, "high": 86.8, "found": 77.8, "precision": 87.1, "gap": [ -8.3, -10.0, -6.2 ], "gapWithSmall": [ -5.9, -7.8, -3.9 ] },
+      "Basic Pitch": { "f1": 74.8, "low": 68.2, "high": 80.0, "found": 68.6, "precision": 82.2, "gap": [ -15.6, -18.5, -13.2 ], "gapWithSmall": [ -13.3, -15.2, -11.5 ] }
     },
     "liveExcerpts": 21,
     "liveNotes": 3884,
     "whole": {
-      "pianohear standard": { "f1": 91.7, "low": 89.8, "high": 93.6, "found": 89.5, "precision": 94.1 },
-      "pianohear small": { "f1": 87.9, "low": 85.6, "high": 90.0, "found": 83.9, "precision": 92.2 },
-      "ByteDance": { "f1": 88.0, "low": 85.8, "high": 90.2, "found": 90.2, "precision": 85.9, "gap": [ -3.7, -4.9, -2.7 ], "gapWithSmall": [ 0.1, -1.3, 1.6 ] },
-      "Transkun": { "f1": 93.7, "low": 91.9, "high": 95.2, "found": 92.2, "precision": 95.1, "gap": [ 1.9, 1.3, 2.6 ], "gapWithSmall": [ 5.8, 4.3, 7.3 ] },
-      "Basic Pitch": { "f1": 78.3, "low": 75.6, "high": 81.0, "found": 73.4, "precision": 83.9, "gap": [ -13.4, -15.8, -11.2 ], "gapWithSmall": [ -9.5, -11.0, -8.2 ] }
+      "pianohear standard": { "f1": 92.4, "low": 90.5, "high": 94.2, "found": 90.4, "precision": 94.6 },
+      "pianohear small": { "f1": 90.0, "low": 87.9, "high": 92.0, "found": 88.0, "precision": 92.1 },
+      "ByteDance": { "f1": 88.0, "low": 85.8, "high": 90.2, "found": 90.2, "precision": 85.9, "gap": [ -4.4, -5.7, -3.3 ], "gapWithSmall": [ -2.0, -3.3, -0.6 ] },
+      "Transkun": { "f1": 93.7, "low": 91.9, "high": 95.2, "found": 92.2, "precision": 95.1, "gap": [ 1.2, 0.6, 1.9 ], "gapWithSmall": [ 3.7, 2.5, 4.9 ] },
+      "Basic Pitch": { "f1": 78.3, "low": 75.6, "high": 81.0, "found": 73.4, "precision": 83.9, "gap": [ -14.1, -16.5, -11.9 ], "gapWithSmall": [ -11.7, -13.5, -10.0 ] }
     },
     "wholeExcerpts": 92,
     "wholeNotes": 17396
   },
   "simulated": {
     "live": {
-      "pianohear standard": { "f1": 87.3, "low": 80.0, "high": 92.6, "found": 82.7, "precision": 92.4 },
-      "pianohear small": { "f1": 82.3, "low": 75.2, "high": 87.6, "found": 76.0, "precision": 89.8 },
-      "ByteDance": { "f1": 76.7, "low": 69.4, "high": 83.0, "found": 72.1, "precision": 81.9, "gap": [ -10.6, -13.7, -7.9 ], "gapWithSmall": [ -5.6, -8.4, -3.1 ] },
-      "Transkun": { "f1": 81.1, "low": 75.3, "high": 85.7, "found": 76.2, "precision": 86.7, "gap": [ -6.2, -8.5, -3.6 ], "gapWithSmall": [ -1.2, -3.7, 1.4 ] },
-      "Basic Pitch": { "f1": 65.3, "low": 57.4, "high": 72.1, "found": 53.2, "precision": 84.7, "gap": [ -22.0, -26.0, -18.3 ], "gapWithSmall": [ -17.0, -20.4, -13.9 ] }
+      "pianohear standard": { "f1": 88.6, "low": 81.5, "high": 93.9, "found": 84.5, "precision": 93.0 },
+      "pianohear small": { "f1": 86.0, "low": 79.2, "high": 91.3, "found": 81.8, "precision": 90.6 },
+      "ByteDance": { "f1": 76.7, "low": 69.4, "high": 83.0, "found": 72.1, "precision": 81.9, "gap": [ -11.9, -14.8, -9.2 ], "gapWithSmall": [ -9.3, -12.1, -6.6 ] },
+      "Transkun": { "f1": 81.1, "low": 75.3, "high": 85.7, "found": 76.2, "precision": 86.7, "gap": [ -7.4, -9.4, -5.3 ], "gapWithSmall": [ -4.9, -7.3, -2.5 ] },
+      "Basic Pitch": { "f1": 65.3, "low": 57.4, "high": 72.1, "found": 53.2, "precision": 84.7, "gap": [ -23.2, -27.1, -19.7 ], "gapWithSmall": [ -20.6, -24.1, -17.5 ] }
     },
     "liveExcerpts": 21,
     "liveNotes": 3884,
     "whole": {
-      "pianohear standard": { "f1": 88.9, "low": 86.9, "high": 90.9, "found": 85.1, "precision": 93.0 },
-      "pianohear small": { "f1": 82.7, "low": 80.3, "high": 85.2, "found": 76.6, "precision": 89.9 },
-      "ByteDance": { "f1": 77.5, "low": 74.7, "high": 80.2, "found": 79.3, "precision": 75.7, "gap": [ -11.4, -12.6, -10.2 ], "gapWithSmall": [ -5.2, -6.7, -3.9 ] },
-      "Transkun": { "f1": 92.8, "low": 91.0, "high": 94.4, "found": 91.1, "precision": 94.5, "gap": [ 3.9, 2.8, 5.1 ], "gapWithSmall": [ 10.1, 8.0, 12.3 ] },
-      "Basic Pitch": { "f1": 65.3, "low": 62.0, "high": 68.9, "found": 52.9, "precision": 85.2, "gap": [ -23.6, -26.0, -21.1 ], "gapWithSmall": [ -17.4, -19.0, -15.8 ] }
+      "pianohear standard": { "f1": 90.2, "low": 88.1, "high": 92.2, "found": 87.2, "precision": 93.4 },
+      "pianohear small": { "f1": 86.8, "low": 84.5, "high": 89.0, "found": 83.4, "precision": 90.4 },
+      "ByteDance": { "f1": 77.5, "low": 74.7, "high": 80.2, "found": 79.3, "precision": 75.7, "gap": [ -12.7, -14.0, -11.3 ], "gapWithSmall": [ -9.3, -10.5, -8.0 ] },
+      "Transkun": { "f1": 92.8, "low": 91.0, "high": 94.4, "found": 91.1, "precision": 94.5, "gap": [ 2.6, 1.6, 3.8 ], "gapWithSmall": [ 6.0, 4.4, 8.0 ] },
+      "Basic Pitch": { "f1": 65.3, "low": 62.0, "high": 68.9, "found": 52.9, "precision": 85.2, "gap": [ -24.9, -27.4, -22.2 ], "gapWithSmall": [ -21.5, -23.6, -19.4 ] }
     },
     "wholeExcerpts": 92,
     "wholeNotes": 17396
@@ -48,85 +48,85 @@
     "what": "live, 0.25 s, thresholds and excerpts of the live test. Attacks that follow each other by less than 50 ms make one chord, found only when all its notes are; gapToBest: distance to the best of the row on the same recordings, with its range",
     "original": {
       "note alone": { "played": 1049,
-        "pianohear standard": { "found": 788, "percent": 75.1, "low": 51.7, "high": 95.2, "gapToBest": [ -2.3, -3.3, -1.1 ] },
-        "pianohear small": { "found": 735, "percent": 70.1, "low": 46.8, "high": 93.2, "gapToBest": [ -7.3, -13.7, -2.9 ] },
+        "pianohear standard": { "found": 791, "percent": 75.4, "low": 52.3, "high": 95.3, "gapToBest": [ -2.0, -3.7, -0.7 ] },
+        "pianohear small": { "found": 764, "percent": 72.8, "low": 49.8, "high": 94.5, "gapToBest": [ -4.6, -9.3, -1.3 ] },
         "ByteDance": { "found": 812, "percent": 77.4, "low": 54.1, "high": 96.7 },
         "Transkun": { "found": 721, "percent": 68.7, "low": 48.8, "high": 89.3, "gapToBest": [ -8.7, -18.5, -1.9 ] },
         "Basic Pitch": { "found": 632, "percent": 60.2, "low": 39.7, "high": 82.6, "gapToBest": [ -17.2, -27.5, -10.2 ] }
       },
       "chord of 2": { "played": 405,
-        "pianohear standard": { "found": 331, "percent": 81.7, "low": 70.2, "high": 92.1, "gapToBest": [ -2.2, -5.4, 0.0 ] },
-        "pianohear small": { "found": 313, "percent": 77.3, "low": 65.3, "high": 87.6, "gapToBest": [ -6.7, -12.2, -2.2 ] },
-        "ByteDance": { "found": 340, "percent": 84.0, "low": 72.6, "high": 93.7 },
-        "Transkun": { "found": 259, "percent": 64.0, "low": 53.8, "high": 73.3, "gapToBest": [ -20.0, -26.1, -14.4 ] },
-        "Basic Pitch": { "found": 227, "percent": 56.0, "low": 45.9, "high": 65.3, "gapToBest": [ -27.9, -37.1, -20.3 ] }
+        "pianohear standard": { "found": 342, "percent": 84.4, "low": 72.5, "high": 94.4 },
+        "pianohear small": { "found": 331, "percent": 81.7, "low": 69.9, "high": 91.6, "gapToBest": [ -2.7, -6.7, 0.0 ] },
+        "ByteDance": { "found": 340, "percent": 84.0, "low": 72.6, "high": 93.7, "gapToBest": [ -0.5, -1.9, 1.0 ] },
+        "Transkun": { "found": 259, "percent": 64.0, "low": 53.8, "high": 73.3, "gapToBest": [ -20.5, -26.1, -15.3 ] },
+        "Basic Pitch": { "found": 227, "percent": 56.0, "low": 45.9, "high": 65.3, "gapToBest": [ -28.4, -37.3, -21.0 ] }
       },
       "chord of 3": { "played": 227,
-        "pianohear standard": { "found": 180, "percent": 79.3, "low": 62.8, "high": 90.9 },
-        "pianohear small": { "found": 158, "percent": 69.6, "low": 59.0, "high": 80.0, "gapToBest": [ -9.7, -19.7, 0.8 ] },
-        "ByteDance": { "found": 171, "percent": 75.3, "low": 63.5, "high": 86.7, "gapToBest": [ -4.0, -16.1, 8.2 ] },
-        "Transkun": { "found": 131, "percent": 57.7, "low": 44.8, "high": 68.7, "gapToBest": [ -21.6, -30.6, -13.5 ] },
-        "Basic Pitch": { "found": 89, "percent": 39.2, "low": 26.6, "high": 52.3, "gapToBest": [ -40.1, -54.0, -27.0 ] }
+        "pianohear standard": { "found": 185, "percent": 81.5, "low": 66.2, "high": 92.3 },
+        "pianohear small": { "found": 164, "percent": 72.2, "low": 56.7, "high": 86.0, "gapToBest": [ -9.3, -21.4, -1.6 ] },
+        "ByteDance": { "found": 171, "percent": 75.3, "low": 63.5, "high": 86.7, "gapToBest": [ -6.2, -17.7, 4.6 ] },
+        "Transkun": { "found": 131, "percent": 57.7, "low": 44.8, "high": 68.7, "gapToBest": [ -23.8, -31.7, -16.7 ] },
+        "Basic Pitch": { "found": 89, "percent": 39.2, "low": 26.6, "high": 52.3, "gapToBest": [ -42.3, -55.6, -30.2 ] }
       },
       "chord of 4 or more": { "played": 300,
-        "pianohear standard": { "found": 214, "percent": 71.3, "low": 54.9, "high": 84.5 },
-        "pianohear small": { "found": 169, "percent": 56.3, "low": 42.8, "high": 69.3, "gapToBest": [ -15.0, -20.3, -8.9 ] },
-        "ByteDance": { "found": 180, "percent": 60.0, "low": 49.1, "high": 70.4, "gapToBest": [ -11.3, -19.9, -2.7 ] },
-        "Transkun": { "found": 147, "percent": 49.0, "low": 37.5, "high": 60.3, "gapToBest": [ -22.3, -38.0, -9.5 ] },
-        "Basic Pitch": { "found": 70, "percent": 23.3, "low": 15.9, "high": 32.2, "gapToBest": [ -48.0, -60.3, -35.6 ] }
+        "pianohear standard": { "found": 226, "percent": 75.3, "low": 58.4, "high": 88.9 },
+        "pianohear small": { "found": 208, "percent": 69.3, "low": 54.2, "high": 82.1, "gapToBest": [ -6.0, -10.3, -1.2 ] },
+        "ByteDance": { "found": 180, "percent": 60.0, "low": 49.1, "high": 70.4, "gapToBest": [ -15.3, -25.1, -5.2 ] },
+        "Transkun": { "found": 147, "percent": 49.0, "low": 37.5, "high": 60.3, "gapToBest": [ -26.3, -42.3, -12.8 ] },
+        "Basic Pitch": { "found": 70, "percent": 23.3, "low": 15.9, "high": 32.2, "gapToBest": [ -52.0, -65.0, -38.2 ] }
       },
       "invented per minute": {
-        "pianohear standard": { "notes": 252, "perMinute": 36.0, "low": 22.4, "high": 52.9 },
-        "pianohear small": { "notes": 301, "perMinute": 43.0, "low": 29.7, "high": 58.1, "gapToBest": [ 7.0, 1.0, 13.0 ] },
-        "ByteDance": { "notes": 481, "perMinute": 68.7, "low": 52.7, "high": 91.0, "gapToBest": [ 32.7, 21.0, 45.1 ] },
-        "Transkun": { "notes": 448, "perMinute": 64.0, "low": 47.9, "high": 82.0, "gapToBest": [ 28.0, 17.4, 39.3 ] },
-        "Basic Pitch": { "notes": 577, "perMinute": 82.4, "low": 66.1, "high": 99.7, "gapToBest": [ 46.4, 31.3, 63.3 ] }
+        "pianohear standard": { "notes": 215, "perMinute": 30.7, "low": 19.0, "high": 44.4 },
+        "pianohear small": { "notes": 309, "perMinute": 44.1, "low": 29.3, "high": 61.7, "gapToBest": [ 13.4, 7.6, 19.9 ] },
+        "ByteDance": { "notes": 481, "perMinute": 68.7, "low": 52.7, "high": 91.0, "gapToBest": [ 38.0, 25.6, 52.6 ] },
+        "Transkun": { "notes": 448, "perMinute": 64.0, "low": 47.9, "high": 82.0, "gapToBest": [ 33.3, 22.0, 45.3 ] },
+        "Basic Pitch": { "notes": 577, "perMinute": 82.4, "low": 66.1, "high": 99.7, "gapToBest": [ 51.7, 38.1, 67.6 ] }
       }
     },
     "simulated": {
       "note alone": { "played": 1049,
-        "pianohear standard": { "found": 750, "percent": 71.5, "low": 48.2, "high": 94.0 },
-        "pianohear small": { "found": 681, "percent": 64.9, "low": 41.9, "high": 89.8, "gapToBest": [ -6.6, -11.7, -3.0 ] },
-        "ByteDance": { "found": 661, "percent": 63.0, "low": 41.3, "high": 86.6, "gapToBest": [ -8.5, -16.5, -2.6 ] },
-        "Transkun": { "found": 699, "percent": 66.6, "low": 46.3, "high": 88.0, "gapToBest": [ -4.9, -10.8, -0.2 ] },
-        "Basic Pitch": { "found": 482, "percent": 45.9, "low": 29.8, "high": 65.1, "gapToBest": [ -25.5, -35.7, -16.8 ] }
+        "pianohear standard": { "found": 757, "percent": 72.2, "low": 48.9, "high": 94.6 },
+        "pianohear small": { "found": 729, "percent": 69.5, "low": 46.7, "high": 93.5, "gapToBest": [ -2.7, -5.9, -0.4 ] },
+        "ByteDance": { "found": 661, "percent": 63.0, "low": 41.3, "high": 86.6, "gapToBest": [ -9.2, -17.0, -3.1 ] },
+        "Transkun": { "found": 699, "percent": 66.6, "low": 46.3, "high": 88.0, "gapToBest": [ -5.5, -10.8, -1.3 ] },
+        "Basic Pitch": { "found": 482, "percent": 45.9, "low": 29.8, "high": 65.1, "gapToBest": [ -26.2, -35.7, -17.9 ] }
       },
       "chord of 2": { "played": 405,
-        "pianohear standard": { "found": 315, "percent": 77.8, "low": 65.8, "high": 87.9 },
-        "pianohear small": { "found": 277, "percent": 68.4, "low": 57.2, "high": 79.6, "gapToBest": [ -9.4, -15.1, -3.8 ] },
-        "ByteDance": { "found": 270, "percent": 66.7, "low": 55.6, "high": 76.9, "gapToBest": [ -11.1, -20.3, -2.2 ] },
-        "Transkun": { "found": 250, "percent": 61.7, "low": 52.5, "high": 70.4, "gapToBest": [ -16.0, -21.8, -10.7 ] },
-        "Basic Pitch": { "found": 142, "percent": 35.1, "low": 22.6, "high": 49.1, "gapToBest": [ -42.7, -56.1, -30.8 ] }
+        "pianohear standard": { "found": 333, "percent": 82.2, "low": 70.6, "high": 92.2 },
+        "pianohear small": { "found": 314, "percent": 77.5, "low": 65.6, "high": 88.0, "gapToBest": [ -4.7, -9.4, -0.8 ] },
+        "ByteDance": { "found": 270, "percent": 66.7, "low": 55.6, "high": 76.9, "gapToBest": [ -15.6, -25.6, -5.9 ] },
+        "Transkun": { "found": 250, "percent": 61.7, "low": 52.5, "high": 70.4, "gapToBest": [ -20.5, -26.7, -14.3 ] },
+        "Basic Pitch": { "found": 142, "percent": 35.1, "low": 22.6, "high": 49.1, "gapToBest": [ -47.2, -61.3, -34.2 ] }
       },
       "chord of 3": { "played": 227,
-        "pianohear standard": { "found": 166, "percent": 73.1, "low": 60.7, "high": 83.3 },
-        "pianohear small": { "found": 128, "percent": 56.4, "low": 43.6, "high": 67.0, "gapToBest": [ -16.7, -27.5, -7.3 ] },
-        "ByteDance": { "found": 114, "percent": 50.2, "low": 31.0, "high": 67.5, "gapToBest": [ -22.9, -34.7, -12.6 ] },
-        "Transkun": { "found": 116, "percent": 51.1, "low": 37.3, "high": 63.3, "gapToBest": [ -22.0, -31.5, -11.6 ] },
-        "Basic Pitch": { "found": 54, "percent": 23.8, "low": 11.0, "high": 36.3, "gapToBest": [ -49.3, -57.5, -41.9 ] }
+        "pianohear standard": { "found": 171, "percent": 75.3, "low": 61.6, "high": 86.9 },
+        "pianohear small": { "found": 153, "percent": 67.4, "low": 52.1, "high": 81.1, "gapToBest": [ -7.9, -17.6, 0.0 ] },
+        "ByteDance": { "found": 114, "percent": 50.2, "low": 31.0, "high": 67.5, "gapToBest": [ -25.1, -35.8, -15.6 ] },
+        "Transkun": { "found": 116, "percent": 51.1, "low": 37.3, "high": 63.3, "gapToBest": [ -24.2, -34.1, -14.7 ] },
+        "Basic Pitch": { "found": 54, "percent": 23.8, "low": 11.0, "high": 36.3, "gapToBest": [ -51.5, -60.0, -43.3 ] }
       },
       "chord of 4 or more": { "played": 300,
-        "pianohear standard": { "found": 175, "percent": 58.3, "low": 43.5, "high": 72.6 },
-        "pianohear small": { "found": 125, "percent": 41.7, "low": 31.9, "high": 51.8, "gapToBest": [ -16.7, -25.6, -7.8 ] },
-        "ByteDance": { "found": 97, "percent": 32.3, "low": 19.5, "high": 46.6, "gapToBest": [ -26.0, -41.9, -12.8 ] },
-        "Transkun": { "found": 132, "percent": 44.0, "low": 31.3, "high": 54.5, "gapToBest": [ -14.3, -28.9, -2.8 ] },
-        "Basic Pitch": { "found": 32, "percent": 10.7, "low": 4.5, "high": 17.8, "gapToBest": [ -47.7, -61.7, -34.8 ] }
+        "pianohear standard": { "found": 200, "percent": 66.7, "low": 51.8, "high": 77.8 },
+        "pianohear small": { "found": 176, "percent": 58.7, "low": 46.5, "high": 69.7, "gapToBest": [ -8.0, -14.5, -1.8 ] },
+        "ByteDance": { "found": 97, "percent": 32.3, "low": 19.5, "high": 46.6, "gapToBest": [ -34.3, -48.8, -21.2 ] },
+        "Transkun": { "found": 132, "percent": 44.0, "low": 31.3, "high": 54.5, "gapToBest": [ -22.7, -34.5, -12.3 ] },
+        "Basic Pitch": { "found": 32, "percent": 10.7, "low": 4.5, "high": 17.8, "gapToBest": [ -56.0, -68.1, -42.5 ] }
       },
       "invented per minute": {
-        "pianohear standard": { "notes": 266, "perMinute": 38.0, "low": 25.3, "high": 52.7 },
-        "pianohear small": { "notes": 336, "perMinute": 48.0, "low": 39.0, "high": 57.4, "gapToBest": [ 10.0, -0.9, 20.4 ] },
-        "ByteDance": { "notes": 620, "perMinute": 88.6, "low": 68.9, "high": 111.9, "gapToBest": [ 50.6, 26.3, 76.9 ] },
-        "Transkun": { "notes": 453, "perMinute": 64.7, "low": 51.4, "high": 77.0, "gapToBest": [ 26.7, 14.3, 39.7 ] },
-        "Basic Pitch": { "notes": 372, "perMinute": 53.1, "low": 42.0, "high": 65.1, "gapToBest": [ 15.1, -0.3, 30.3 ] }
+        "pianohear standard": { "notes": 246, "perMinute": 35.1, "low": 22.6, "high": 49.3 },
+        "pianohear small": { "notes": 329, "perMinute": 47.0, "low": 32.4, "high": 62.9, "gapToBest": [ 11.9, 4.9, 19.4 ] },
+        "ByteDance": { "notes": 620, "perMinute": 88.6, "low": 68.9, "high": 111.9, "gapToBest": [ 53.4, 33.3, 75.3 ] },
+        "Transkun": { "notes": 453, "perMinute": 64.7, "low": 51.4, "high": 77.0, "gapToBest": [ 29.6, 17.0, 41.9 ] },
+        "Basic Pitch": { "notes": 372, "perMinute": 53.1, "low": 42.0, "high": 65.1, "gapToBest": [ 18.0, 2.4, 34.4 ] }
       }
     }
   },
   "models": {
-    "pianohear standard": { "parameters": 271492, "weightsMegabytes": 1.1, "secondsPerSecond": 0.1, "sideBySide": 0.149, "browser": true },
-    "pianohear small": { "parameters": 29764, "weightsMegabytes": 0.12, "secondsPerSecond": 0.04, "sideBySide": 0.058, "browser": true },
+    "pianohear standard": { "parameters": 271492, "weightsMegabytes": 1.1, "secondsPerSecond": 0.1, "sideBySide": 0.1, "browser": true },
+    "pianohear small": { "parameters": 31492, "weightsMegabytes": 0.13, "secondsPerSecond": 0.04, "sideBySide": 0.033, "browser": true },
     "ByteDance": { "parameters": 20230756, "weightsMegabytes": 81, "secondsPerSecond": 0.8, "sideBySide": 1.37, "browser": false },
     "Transkun": { "parameters": 13613711, "weightsMegabytes": 54, "secondsPerSecond": 1.5, "sideBySide": 1.47, "browser": false },
-    "Basic Pitch": { "parameters": 16782, "weightsMegabytes": 0.07, "secondsPerSecond": 0.04, "sideBySide": 0.032, "browser": true }
+    "Basic Pitch": { "parameters": 16782, "weightsMegabytes": 0.07, "secondsPerSecond": 0.04, "sideBySide": 0.022, "browser": true }
   },
-  "delay": { "what": "median time in seconds between a note and its report, 179 excerpts of real music (MAESTRO and MAPS), thresholds of the library, computing not counted", "original": 0.13, "simulated": 0.14 }
+  "delay": { "what": "median time in seconds between a note and its report, 179 excerpts of real music (MAESTRO and MAPS), thresholds of the library, computing not counted", "original": 0.09, "simulated": 0.09 }
 }

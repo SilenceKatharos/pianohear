@@ -5,7 +5,7 @@ Hears which piano keys are being played. Sound in, notes out.
 A small neural network (1.1 MB) follows a stream of samples and reports each key a fraction of a second after it is struck. It runs on the device, with numpy and onnxruntime only.
 
 ```sh
-pip install git+https://github.com/SilenceKatharos/pianohear@v0.2.0
+pip install git+https://github.com/SilenceKatharos/pianohear@v0.3.0
 ```
 
 It needs git and Python 3.9 or later. The models come with it. pianohear is not on PyPI.
@@ -28,8 +28,5 @@ Do not normalise or filter the sound before giving it. The detector works as har
 
 Demonstrations, results, limits, and the same library for the browser: [github.com/SilenceKatharos/pianohear](https://github.com/SilenceKatharos/pianohear).
 
-<!-- kraisler -->
-Both models learned from [KRAISLER](https://doi.org/10.5281/zenodo.21082251), published under CC BY 4.0 with a notice that adds that it may not be used for commercial purposes: for a commercial use of the models, ask its authors.
-<!-- /kraisler -->
 
 The authors of the recordings the model learned from are named in [CREDITS.md](https://github.com/SilenceKatharos/pianohear/blob/main/CREDITS.md).

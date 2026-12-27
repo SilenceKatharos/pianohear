@@ -1,9 +1,9 @@
 {
   "format": 2,
   "name": "standard",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "architecture": {"channels": 96, "units": 96, "blocks": [{"frames": 1, "keys": 49, "dilation": 1}, {"frames": 5, "keys": 1, "dilation": 1}, {"frames": 1, "keys": 49, "dilation": 1}, {"frames": 5, "keys": 1, "dilation": 3}, {"frames": 1, "keys": 25, "dilation": 1}], "novelty": true},
-  "thresholds": {"free": [0.8, 0.6, 0.45], "sounding": 0.75, "expected": [0.3, 0.3, 0.3], "unexpected": [0.85, 0.65, 0.65], "harmonic": 0.3},
+  "thresholds": {"free": [0.6, 0.6, 0.5], "sounding": 0.75, "expected": [0.3, 0.2, 0.3], "unexpected": [0.8, 0.65, 0.65], "harmonic": 0.6},
   "tensors": [
     {"name": "input.weight", "shape": [169, 96]},
     {"name": "input.bias", "shape": [96]},

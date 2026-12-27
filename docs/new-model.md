@@ -27,6 +27,6 @@ The code and the models have separate versions. The code follows `package.json` 
 7. If the training data changed, update [CREDITS.md](../CREDITS.md).
 8. Measure the new model against the others again, or say in the README which version the comparison is about ([comparison.md](comparison.md)).
 9. Make the pictures of the README again ([docs/animations](animations/README.md)) and check the sentences next to them.
-10. Write the new version of the library in the addresses of the install commands, tag the commit (`v0.2.0`), and rebuild the Hugging Face folder: `python tools/build_huggingface.py`.
+10. Write the new version of the library in the addresses of the install commands, tag the commit (`v0.3.0`), and rebuild the Hugging Face folder: `python tools/build_huggingface.py`.
 
 Keep a model only if it is better where it matters: fewer wrong notes first, then fewer missed ones.

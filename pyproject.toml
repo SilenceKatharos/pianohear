@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pianohear"
-version = "0.2.0"
+version = "0.3.0"
 description = "Hears which piano keys are being played: sound in, notes out. A small neural network that runs live on any device."
 readme = "python/README.md"
 license = { text = "MIT" }

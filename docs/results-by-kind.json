@@ -2,11 +2,11 @@
   "what": "[times it happened, times it could have]. A chord or two hands count only when every note is found. free: listening freely; known: the score is given to expect. Two hands: one note, or a chord, in the left hand and one note in the right. Same sounds and method as Results in MODEL_CARD.md",
   "scenes": { "standard": 2653, "small": 885 },
   "free": {
-    "standard": { "one note": [5743, 5769], "chord of 2": [615, 619], "chord of 3": [949, 977], "chord of 4": [397, 619], "two hands": [1010, 1188], "chords and two hands": [2971, 3403], "wrong note noticed": [528, 537], "right step with a wrong note reported": [108, 9172] },
-    "small": { "one note": [1897, 1913], "chord of 2": [212, 213], "chord of 3": [309, 322], "chord of 4": [80, 210], "two hands": [311, 399], "chords and two hands": [912, 1144], "wrong note noticed": [172, 179], "right step with a wrong note reported": [36, 3057] }
+    "standard": { "one note": [5739, 5769], "chord of 2": [615, 619], "chord of 3": [950, 977], "chord of 4": [399, 619], "two hands": [1042, 1188], "chords and two hands": [3006, 3403], "wrong note noticed": [527, 537], "right step with a wrong note reported": [116, 9172] },
+    "small": { "one note": [1890, 1913], "chord of 2": [211, 213], "chord of 3": [313, 322], "chord of 4": [122, 210], "two hands": [308, 399], "chords and two hands": [954, 1144], "wrong note noticed": [168, 179], "right step with a wrong note reported": [80, 3057] }
   },
   "known": {
-    "standard": { "one note": [5760, 5769], "chord of 2": [619, 619], "chord of 3": [965, 977], "chord of 4": [519, 619], "two hands": [1075, 1188], "chords and two hands": [3178, 3403], "wrong note noticed": [515, 537], "right step with a wrong note reported": [21, 9172] },
-    "small": { "one note": [1909, 1913], "chord of 2": [212, 213], "chord of 3": [317, 322], "chord of 4": [129, 210], "two hands": [346, 399], "chords and two hands": [1004, 1144], "wrong note noticed": [161, 179], "right step with a wrong note reported": [6, 3057] }
+    "standard": { "one note": [5760, 5769], "chord of 2": [619, 619], "chord of 3": [967, 977], "chord of 4": [528, 619], "two hands": [1104, 1188], "chords and two hands": [3218, 3403], "wrong note noticed": [500, 537], "right step with a wrong note reported": [14, 9172] },
+    "small": { "one note": [1908, 1913], "chord of 2": [213, 213], "chord of 3": [319, 322], "chord of 4": [170, 210], "two hands": [345, 399], "chords and two hands": [1047, 1144], "wrong note noticed": [162, 179], "right step with a wrong note reported": [7, 3057] }
   }
 }

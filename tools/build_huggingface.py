@@ -34,7 +34,7 @@ USE = f"""
 ## Use
 
 ```sh
-pip install huggingface_hub git+https://github.com/SilenceKatharos/pianohear@v0.2.0
+pip install huggingface_hub git+https://github.com/SilenceKatharos/pianohear@v0.3.0
 ```
 
 The first command needs git.

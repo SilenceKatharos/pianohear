@@ -1,6 +1,7 @@
 Freesound recordings used for training, through FSDKaggle2018 (https://doi.org/10.5281/zenodo.2552860).
 Each one is the work of the person named below, under the license named below. Changes: cut, level, mix.
 Title, author and license were read from the public page of each sound in December 2026.
+Four of them (264833, 14642, 238675 and 238676) served only in versions before standard 2.1.0 and small 2.0.0.
 
 https://freesound.org/s/31901/ "drop 1.wav 1.wav" by bloomypetal, CC BY 4.0 (Acoustic guitar)
 https://freesound.org/s/54684/ "Emin6-9.wav" by SoundOfSomewhere, CC BY 3.0 (Acoustic guitar)
