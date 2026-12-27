@@ -4,6 +4,7 @@ Nothing in huggingface/ is written by hand. Change the originals and run this ag
 """
 
 import hashlib
+import json
 import re
 import shutil
 from pathlib import Path
@@ -84,12 +85,27 @@ def absolute_links(text: str) -> str:
     return re.sub(r"\]\(([^)#]+)(#[^)]*)?\)", replace, text)
 
 
+def config() -> str:
+    """Where the files of each model are. Hugging Face counts a download each time this file is asked for."""
+    models = {
+        name: {
+            "version": json.loads((ROOT / f"models/{name}/model.json").read_text())["version"],
+            "config": f"{name}/model.json",
+            "weights": f"{name}/weights.bin",
+            "onnx": f"{name}/model.onnx",
+        }
+        for name in ("standard", "small")
+    }
+    return json.dumps({"library_name": "pianohear", "models": models}, indent=2) + "\n"
+
+
 def main():
     for source in COPIED:
         target = OUTPUT / source.removeprefix("models/")
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / source, target)
     (OUTPUT / "README.md").write_text(model_card())
+    (OUTPUT / "config.json").write_text(config())
     files = sorted(path for path in OUTPUT.rglob("*") if path.is_file() and path.name != "SHA256SUMS")
     sums = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(OUTPUT)}" for path in files]
     (OUTPUT / "SHA256SUMS").write_text("\n".join(sums) + "\n")
